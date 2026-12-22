@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://inmosang-gif.github.io/sagwan-edu/sitemap.xml
