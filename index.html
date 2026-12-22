@@ -53,7 +53,10 @@
       --line: #e2dbcc;
       --ink: #171717;
       --muted: #5b5b56;
-      --green: #1b3a2a;     /* 절제된 보조 포인트(아이콘·수학 표시) */
+      --navy: #1e3a5f;      /* 딥 네이비 — 분석·로드맵·FAQ 포인트 */
+      --navy-dark: #162c48;
+      --green: #1f4d3b;     /* 칠판 딥그린 — 수학·공간·신뢰 포인트 */
+      --green-dark: #173a2c;
       --sand: #e6d8bd;      /* 검정 위 보조 글자색 */
       --radius: 20px;
       --shadow: 0 18px 50px -30px rgba(0, 0, 0, .45);
@@ -72,10 +75,11 @@
       line-height: 1.68;
       letter-spacing: -0.012em;
       word-break: keep-all;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
+    .nb { white-space: nowrap; }
     a { color: inherit; }
     img, svg { display: block; max-width: 100%; }
     .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
@@ -103,15 +107,17 @@
       color: var(--cream);
     }
     .header-inner { display: flex; align-items: center; gap: 26px; min-height: 72px; }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; margin-right: auto; }
     .brand-mark {
       display: grid; place-items: center; width: 42px; height: 42px; flex: none;
       border-radius: 11px; background: var(--burgundy); color: #fbf7ee;
       font-family: var(--display); font-weight: 400; font-size: .98rem; letter-spacing: -0.01em;
       border: 1px solid rgba(246, 243, 236, .38);
     }
-    .brand-text strong { display: block; font-size: 1.08rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.01em; }
+    .brand-text strong { display: block; font-size: 1.08rem; line-height: 1.3; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
     .brand-text small { display: block; font-size: .76rem; line-height: 1.4; color: rgba(246, 243, 236, .66); letter-spacing: 0.02em; }
+    .header-cta { flex-shrink: 0; }
+    .cta-short { display: none; }
     .nav { display: flex; gap: 24px; font-size: .95rem; font-weight: 500; }
     .nav a {
       text-decoration: none; color: rgba(246, 243, 236, .84);
@@ -124,13 +130,13 @@
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 15px 24px; border-radius: 999px;
-      font-family: var(--display); font-weight: 400; font-size: 1.06rem; line-height: 1.3; letter-spacing: 0;
+      font-family: var(--sans); font-weight: 700; font-size: 1rem; line-height: 1.35; letter-spacing: -0.01em;
       text-decoration: none; border: 1px solid transparent;
       transition: transform .15s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
       white-space: nowrap;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-burgundy { background: var(--burgundy); color: #fffaf1; box-shadow: 0 14px 30px -14px rgba(140, 29, 29, .7); }
+    .btn-burgundy { background: var(--burgundy); color: #fffdf8; box-shadow: 0 14px 30px -14px rgba(140, 29, 29, .7); }
     .btn-burgundy:hover { background: var(--burgundy-dark); }
     .btn-ghost { border-color: rgba(246, 243, 236, .45); color: var(--cream); background: rgba(246, 243, 236, .04); }
     .btn-ghost:hover { background: rgba(246, 243, 236, .12); }
@@ -174,7 +180,7 @@
     }
     .hero h1 em {
       font-style: normal; display: inline-block;
-      color: #fffaf1; background: var(--burgundy);
+      color: #fffdf8; background: var(--burgundy);
       padding: 0 .22em .04em; border-radius: 8px;
       -webkit-box-decoration-break: clone; box-decoration-break: clone;
     }
@@ -192,8 +198,8 @@
       box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55);
     }
     .hero-card-ribbon {
-      position: absolute; top: -14px; left: 24px;
-      background: var(--burgundy); color: #fff8ee;
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      background: var(--burgundy); color: #fffdf8;
       font-size: .82rem; font-weight: 700; letter-spacing: 0.03em;
       padding: 6px 14px; border-radius: 999px;
       box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .5);
@@ -204,11 +210,11 @@
     }
     .facts { margin: 0; }
     .facts > div {
-      display: grid; grid-template-columns: 78px 1fr; gap: 10px;
+      display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 16px;
       padding: 12px 0; border-top: 1px solid var(--line); font-size: .97rem; line-height: 1.6;
     }
     .facts > div:first-child { border-top: 0; }
-    .facts dt { color: var(--muted); font-weight: 600; }
+    .facts dt { color: var(--muted); font-weight: 600; font-size: .9rem; letter-spacing: 0.01em; white-space: nowrap; }
     .facts dd { margin: 0; font-weight: 600; color: var(--ink); }
     .facts dd a { color: var(--burgundy); font-weight: 700; text-decoration: none; }
 
@@ -218,11 +224,15 @@
     .trust-item {
       display: flex; align-items: center; gap: 12px;
       padding: 24px 18px; border-left: 1px solid var(--line);
-      font-family: var(--display); font-weight: 400;
-      font-size: 1.06rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--black);
+      font-family: var(--sans); font-weight: 700;
+      font-size: 1rem; line-height: 1.45; letter-spacing: -0.01em; color: var(--black);
     }
     .trust-item:first-child { border-left: 0; padding-left: 0; }
     .trust-item svg { width: 28px; height: 28px; flex: none; color: var(--burgundy); }
+
+    /* 신뢰 바 아이콘 포인트 컬러 배분 */
+    .trust-item:nth-child(2) svg { color: var(--navy); }
+    .trust-item:nth-child(3) svg { color: var(--green); }
 
     /* ---------- Sections ---------- */
     .section { padding: 96px 0; }
@@ -236,10 +246,10 @@
     .section-head { max-width: 840px; margin-bottom: 48px; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
-      padding: 6px 14px 5px; border-radius: 6px;
-      background: var(--burgundy); color: #fff7ec;
-      font-family: var(--display); font-weight: 400;
-      font-size: 1.02rem; line-height: 1.35; letter-spacing: 0;
+      padding: 6px 12px 5px; border-radius: 6px;
+      background: var(--burgundy); color: #fffdf8;
+      font-family: var(--sans); font-weight: 700;
+      font-size: .86rem; line-height: 1.3; letter-spacing: 0.01em;
     }
     h2 {
       margin: 0; font-family: var(--display); font-weight: 400;
@@ -250,6 +260,11 @@
     .lead { margin: 20px 0 0; font-size: 1.1rem; line-height: 1.78; color: var(--muted); }
     .section--dark .lead { color: rgba(246, 243, 236, .8); }
 
+    /* 배지 포인트 컬러 배분 — 버건디(기본) · 네이비(분석·로드맵·FAQ) · 딥그린(공간) */
+    p.eyebrow, .section p.eyebrow, .principles p.eyebrow, .class-closeup figcaption p.eyebrow { color: #fffdf8; }
+    #programs .eyebrow, #faq .eyebrow, .class-closeup .eyebrow, .principles .eyebrow, #location .eyebrow { background: var(--navy); }
+    #gallery .eyebrow { background: var(--green); }
+
     /* ---------- Process (학습 관리 4단계) ---------- */
     .process { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 30px 32px 32px; }
     .process-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 20px; }
@@ -259,8 +274,8 @@
     .process-step { background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 22px; }
     .step-num {
       display: inline-grid; place-items: center; min-width: 42px; height: 34px; padding: 0 10px;
-      border-radius: 8px; background: var(--burgundy); color: #fff8ee;
-      font-family: var(--display); font-weight: 400; font-size: 1.08rem; line-height: 1;
+      border-radius: 8px; background: var(--navy); color: #fffdf8;
+      font-family: var(--sans); font-weight: 700; font-size: .95rem; line-height: 1;
     }
     .process-step h3 { margin: 12px 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.26rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--black); }
     .process-step p { margin: 0; font-size: .95rem; line-height: 1.65; color: var(--muted); }
@@ -281,7 +296,7 @@
 
     .quote-band {
       position: relative; overflow: hidden; margin: 56px 0 0; padding: 42px 46px;
-      border-radius: 22px; background: var(--burgundy); color: #fffaf1;
+      border-radius: 22px; background: var(--burgundy); color: #fffdf8;
     }
     .quote-band::after {
       content: "\201C"; position: absolute; right: 30px; top: -34px;
@@ -299,7 +314,7 @@
     .class-closeup-photo img { width: 100%; height: auto; }
     .class-closeup figcaption { padding-right: 8px; }
     .class-closeup .eyebrow { margin-bottom: 14px; }
-    .class-closeup figcaption p.eyebrow { color: #fff7ec; font-size: 1.02rem; line-height: 1.35; }
+    .class-closeup figcaption p.eyebrow { color: #fffdf8; font-size: .86rem; line-height: 1.3; }
     .class-closeup figcaption h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 1.62rem; line-height: 1.38; letter-spacing: -0.01em; color: var(--black); }
     .class-closeup figcaption p { margin: 0; font-size: 1rem; line-height: 1.72; color: var(--muted); }
 
@@ -313,7 +328,7 @@
       background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px;
     }
     .principle-list li::before {
-      content: "0" counter(pr); font-family: var(--display); font-weight: 400; font-size: 1.08rem; color: var(--burgundy); padding-top: 1px;
+      content: "0" counter(pr); font-family: var(--sans); font-weight: 700; font-size: .9rem; letter-spacing: 0.02em; color: var(--navy); padding-top: 1px;
     }
     .principle-list strong { display: block; font-size: 1.04rem; color: var(--black); }
     .principle-list span { display: block; font-size: .97rem; line-height: 1.65; color: var(--muted); }
@@ -328,6 +343,9 @@
       display: inline-block; padding: 4px 12px; border-radius: 999px;
       background: rgba(140, 29, 29, .08); border: 1px solid rgba(140, 29, 29, .22);
       color: var(--burgundy); font-size: .84rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .teacher-card:nth-child(2) .role-pill {
+      background: rgba(31, 77, 59, .08); border-color: rgba(31, 77, 59, .26); color: var(--green);
     }
     .teacher-card h3 { margin: 16px 0 14px; font-family: var(--display); font-weight: 400; font-size: 1.55rem; line-height: 1.4; letter-spacing: -0.01em; color: var(--black); }
     .cred-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
@@ -348,9 +366,11 @@
     .grade-tag {
       align-self: flex-start; display: inline-block; padding: 5px 13px 4px; border-radius: 999px;
       background: var(--cream-dark); color: var(--black);
-      font-family: var(--display); font-weight: 400; font-size: 1rem; letter-spacing: 0; line-height: 1.35;
+      font-family: var(--sans); font-weight: 700; font-size: .84rem; letter-spacing: 0.01em; line-height: 1.35;
     }
-    .roadmap-card--featured .grade-tag { background: var(--burgundy); color: #fff8ee; }
+    .roadmap-card--featured .grade-tag { background: var(--burgundy); color: #fffdf8; }
+    .roadmap-card:not(.roadmap-card--featured) .subject-block:nth-of-type(2) .subject-label { color: var(--green); }
+    .roadmap-card:not(.roadmap-card--featured) .subject-block:nth-of-type(2) li::before { background: var(--green); }
     .roadmap-card h3 { margin: 14px 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.8rem; letter-spacing: -0.01em; color: var(--black); }
     .roadmap-card--featured h3 { color: var(--cream); }
     .grade-sub { margin: 0 0 4px; font-size: .94rem; color: var(--muted); }
@@ -391,7 +411,7 @@
     .section--gallery {
       position: relative; overflow: hidden; color: var(--cream);
       background:
-        radial-gradient(700px 420px at 0% 0%, rgba(140, 29, 29, .26), transparent 60%),
+        radial-gradient(700px 420px at 0% 0%, rgba(31, 77, 59, .34), transparent 60%),
         linear-gradient(165deg, #171717, #0d0d0d);
     }
     .section--gallery h2 { color: var(--cream); }
@@ -405,7 +425,7 @@
     .gallery-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
     .gallery-item:hover .gallery-photo img { transform: scale(1.025); }
     .gallery-caption { display: flex; gap: 12px; align-items: baseline; margin-top: 14px; font-size: .97rem; line-height: 1.65; color: rgba(246, 243, 236, .74); }
-    .gallery-caption .num { flex: none; font-family: var(--display); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.02em; color: var(--sand); }
+    .gallery-caption .num { flex: none; font-family: var(--sans); font-weight: 700; font-size: .85rem; letter-spacing: 0.04em; color: var(--sand); }
     .gallery-caption strong { display: block; margin-bottom: 2px; font-family: var(--display); font-weight: 400; font-size: 1.28rem; letter-spacing: -0.005em; line-height: 1.4; color: var(--cream); }
     .gallery-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 30px; font-size: .92rem; color: rgba(246, 243, 236, .64); }
 
@@ -447,8 +467,8 @@
     .faq-q { display: flex; gap: 14px; align-items: flex-start; margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.4rem; line-height: 1.45; letter-spacing: -0.005em; color: var(--black); }
     .q-badge {
       display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin-top: 1px;
-      border-radius: 8px; background: var(--burgundy); color: #fff8ee;
-      font-family: var(--display); font-weight: 400; font-size: 1.02rem;
+      border-radius: 8px; background: var(--navy); color: #fffdf8;
+      font-family: var(--sans); font-weight: 700; font-size: .88rem;
     }
     .faq-a { margin: 12px 0 0 44px; font-size: 1.02rem; line-height: 1.78; color: var(--muted); }
     .cta-band {
@@ -463,7 +483,7 @@
     /* ---------- Location & channels ---------- */
     .section--black {
       padding: 96px 0 0; color: var(--cream);
-      background: radial-gradient(700px 400px at 92% 0%, rgba(140, 29, 29, .26), transparent 60%), var(--black);
+      background: radial-gradient(700px 400px at 92% 0%, rgba(30, 58, 95, .40), transparent 60%), var(--black);
     }
     .section--black h2 { color: var(--cream); }
     .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -475,7 +495,7 @@
     .loc-meta svg { width: 20px; height: 20px; flex: none; margin-top: 3px; color: var(--sand); }
     .loc-meta a { color: var(--cream); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(246, 243, 236, .35); }
     .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .channels { display: grid; gap: 12px; }
+    .channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .channel {
       display: flex; align-items: center; gap: 16px; padding: 18px 20px;
       border-radius: 16px; border: 1px solid rgba(246, 243, 236, .14);
@@ -491,8 +511,8 @@
     }
     .channel-body { min-width: 0; }
     .channel-body strong { display: block; font-family: var(--display); font-weight: 400; font-size: 1.24rem; line-height: 1.35; letter-spacing: -0.005em; color: var(--cream); }
-    .channel-body span { display: block; font-size: .9rem; line-height: 1.55; color: rgba(246, 243, 236, .68); overflow-wrap: anywhere; }
-    .channel--primary .channel-body span { color: rgba(255, 248, 238, .82); }
+    .channel-body span { display: block; font-size: .9rem; line-height: 1.55; color: rgba(246, 243, 236, .68); overflow-wrap: break-word; }
+    .channel--primary .channel-body span { color: rgba(255, 253, 248, .92); }
     .channel-arrow { margin-left: auto; color: rgba(246, 243, 236, .6); font-size: 1.1rem; }
 
     /* ---------- Footer ---------- */
@@ -504,76 +524,133 @@
     /* ---------- Responsive ---------- */
     @media (max-width: 980px) {
       .hero { padding: 68px 0 76px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       .hero-card { max-width: 580px; }
       .nav { display: none; }
-      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .trust-item { border-left: 0; padding: 18px 10px 18px 0; }
       .trust-item:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); }
       .trust-item:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .process-list { grid-template-columns: repeat(2, 1fr); }
-      .class-closeup { grid-template-columns: 1fr; gap: 22px; }
-      .principles { grid-template-columns: 1fr; gap: 26px; }
-      .roadmap { grid-template-columns: 1fr; }
-      .timetable-wrap { grid-template-columns: 1fr; }
-      .loc-grid { grid-template-columns: 1fr; }
+      .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .class-closeup { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .principles { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .roadmap { grid-template-columns: minmax(0, 1fr); }
+      .timetable-wrap { grid-template-columns: minmax(0, 1fr); }
+      .loc-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
+      body { font-size: 15.5px; }
       .wrap { width: calc(100% - 36px); }
-      .header-inner { min-height: 64px; gap: 12px; }
+      .header-inner { min-height: 60px; gap: 8px; }
+      .brand { gap: 9px; }
       .brand-text small { display: none; }
-      .brand-mark { width: 38px; height: 38px; font-size: .9rem; }
-      .brand-text strong { font-size: 1.02rem; }
-      .section { padding: 68px 0; }
-      .section--black { padding-top: 68px; }
-      .section-head { margin-bottom: 34px; }
-      .hero h1 { font-size: clamp(2.05rem, 8.6vw, 2.7rem); }
-      .hero-lead { font-size: 1.05rem; }
-      h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); }
-      .lead { font-size: 1.05rem; }
-      .eyebrow { font-size: .98rem; }
-      .process { padding: 22px 18px 20px; }
-      .process-head strong { font-size: 1.4rem; }
-      .process-list { grid-template-columns: 1fr; gap: 10px; }
-      .process-step { padding: 18px 18px 20px; }
-      .class-closeup { padding: 16px; gap: 18px; }
+      .brand-mark { width: 34px; height: 34px; border-radius: 9px; font-size: .82rem; }
+      .brand-text strong { font-size: .95rem; }
+      .section { padding: 60px 0; }
+      .section--black { padding-top: 60px; }
+      .section-head { margin-bottom: 30px; }
+      .hero { padding: 56px 0 64px; }
+      .hero-kicker { font-size: .82rem; letter-spacing: 0.05em; }
+      .hero h1 { margin-top: 16px; font-size: clamp(26px, 7.2vw, 34px); line-height: 1.28; letter-spacing: -0.015em; }
+      .hero-lead { margin-top: 20px; font-size: 15.5px; line-height: 1.72; }
+      .hero-actions { margin-top: 26px; }
+      .hero-note { font-size: .85rem; line-height: 1.6; }
+      .hero-card { padding: 30px 18px 14px; border-radius: 20px; }
+      .hero-card-ribbon { top: -13px; padding: 6px 12px; font-size: .78rem; }
+      .hero-card-title { margin: 8px 0 12px; font-size: 1.24rem; line-height: 1.35; }
+      .facts > div { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; padding: 11px 0; font-size: .93rem; line-height: 1.55; }
+      .facts dt { font-size: .86rem; }
+      .trust-item { gap: 8px; padding: 14px 8px 14px 0; font-size: .84rem; line-height: 1.45; }
+      .trust-item:nth-child(even) { padding-left: 12px; }
+      .trust-item svg { width: 22px; height: 22px; }
+      .btn { padding: 13px 20px; font-size: .95rem; }
+      .btn-small { padding: 9px 14px; font-size: .84rem; }
+      .header-cta { padding: 8px 12px; font-size: .78rem; }
+      .eyebrow { margin-bottom: 14px; padding: 6px 12px 5px; font-size: .82rem; }
+      h2 { font-size: clamp(23px, 6.2vw, 29px); line-height: 1.32; }
+      .lead { margin-top: 16px; font-size: 15.5px; line-height: 1.68; }
+      .process { padding: 20px 16px 18px; border-radius: 18px; }
+      .process-head strong { font-size: 1.24rem; line-height: 1.35; }
+      .process-head span { font-size: .9rem; line-height: 1.55; }
+      .process-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+      .process-step { padding: 16px 16px 18px; }
+      .step-num { min-width: 38px; height: 30px; font-size: .88rem; }
+      .process-step h3 { margin: 10px 0 5px; font-size: 1.2rem; line-height: 1.35; }
+      .process-step p { font-size: .95rem; line-height: 1.68; }
+      .class-closeup { padding: 14px; gap: 16px; border-radius: 18px; }
       .class-closeup figcaption { padding-right: 0; }
-      .class-closeup figcaption h3 { font-size: 1.42rem; }
-      .feature-grid, .teacher-grid, .gallery-grid { grid-template-columns: 1fr; }
-      .gallery-grid { gap: 24px; }
-      .feature-card, .teacher-card { padding: 26px 22px; }
-      .quote-band { padding: 30px 26px; margin-top: 40px; }
-      .principles { margin-top: 42px; }
-      .principles h3 { font-size: 1.75rem; }
-      .hero-actions .btn { flex: 1 1 100%; }
-      .hero-card { padding: 28px 20px 18px; }
-      .hero-card-title { font-size: 1.4rem; }
-      .facts > div { grid-template-columns: 70px 1fr; font-size: .96rem; }
-      .trust-item { font-size: 1rem; }
-      .roadmap-card { padding: 26px 22px; }
-      .card-panel { padding: 24px 18px; }
-      table.schedule { font-size: .9rem; }
-      table.schedule th, table.schedule td { padding-left: 7px; padding-right: 7px; }
-      .mini-card { padding: 20px; }
-      .tuition-card { padding: 6px 14px 4px; }
-      table.tuition th, table.tuition td { padding: 13px 7px; font-size: .95rem; }
+      .class-closeup figcaption h3 { font-size: 1.24rem; line-height: 1.35; }
+      .class-closeup figcaption p { font-size: .97rem; line-height: 1.7; }
+      .feature-grid, .teacher-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+      .gallery-grid { gap: 22px; }
+      .feature-card, .teacher-card { padding: 22px 18px; border-radius: 18px; }
+      .feature-card h3 { font-size: 1.24rem; line-height: 1.35; }
+      .feature-card p { font-size: .97rem; line-height: 1.7; }
+      .quote-band { margin-top: 32px; padding: 24px 20px; border-radius: 18px; }
+      .quote { font-size: 1.2rem; line-height: 1.5; }
+      .quote-sub { margin-top: 10px; font-size: .92rem; line-height: 1.65; }
+      .principles { margin-top: 34px; gap: 20px; }
+      .principles h3 { font-size: 1.45rem; line-height: 1.35; }
+      .principles p { font-size: .97rem; line-height: 1.72; }
+      .principle-list li { grid-template-columns: 28px 1fr; gap: 10px; padding: 15px 16px; }
+      .principle-list strong { font-size: .98rem; }
+      .principle-list span { font-size: .93rem; line-height: 1.68; }
+      .teacher-card h3 { margin: 14px 0 12px; font-size: 1.24rem; line-height: 1.35; }
+      .cred-list li { font-size: .95rem; }
+      .teacher-card p { font-size: .97rem; line-height: 1.7; }
+      .roadmap { gap: 14px; }
+      .roadmap-card { padding: 22px 18px; border-radius: 18px; }
+      .grade-tag { padding: 5px 11px 4px; font-size: .8rem; }
+      .roadmap-card h3 { font-size: 1.4rem; line-height: 1.35; }
+      .grade-sub { font-size: .9rem; }
+      .subject-block h4 { font-size: 1.2rem; line-height: 1.35; }
+      .subject-block li { font-size: .93rem; line-height: 1.68; }
+      .card-panel { padding: 20px 16px; border-radius: 18px; }
+      .card-panel h3 { font-size: 1.24rem; line-height: 1.35; }
+      .panel-sub { font-size: .88rem; }
+      table.schedule { font-size: .86rem; }
+      table.schedule th, table.schedule td { padding-left: 6px; padding-right: 6px; }
+      .mini-card { padding: 18px 16px; border-radius: 16px; }
+      .mini-card h4 { font-size: 1.2rem; line-height: 1.35; }
+      .mini-card p { font-size: .93rem; line-height: 1.68; }
+      .gallery-caption { gap: 10px; font-size: .93rem; }
+      .gallery-caption strong { font-size: 1.2rem; line-height: 1.35; }
+      .gallery-note { font-size: .86rem; }
+      .tuition-card { padding: 6px 12px 4px; border-radius: 18px; }
+      table.tuition th, table.tuition td { padding: 12px 6px; font-size: .9rem; }
       table.tuition th.hours, table.tuition td.hours { display: none; }
       .legend { display: none; }
-      .faq-item { padding: 22px 20px; }
-      .faq-q { font-size: 1.28rem; }
-      .faq-a { margin-left: 0; margin-top: 14px; }
-      .cta-band { padding: 26px 22px; }
-      .cta-band strong { font-size: 1.4rem; }
+      .chip { padding: 6px 12px; font-size: .82rem; }
+      .tuition-foot { font-size: .86rem; line-height: 1.7; }
+      .faq-item { padding: 18px 16px; border-radius: 16px; }
+      .faq-q { gap: 10px; font-size: 1.2rem; line-height: 1.4; }
+      .q-badge { width: 26px; height: 26px; font-size: .84rem; }
+      .faq-a { margin: 12px 0 0 0; font-size: .97rem; line-height: 1.72; }
+      .cta-band { margin-top: 28px; padding: 22px 18px; border-radius: 18px; }
+      .cta-band strong { font-size: 1.24rem; line-height: 1.35; }
+      .cta-band small { font-size: .9rem; line-height: 1.6; }
       .cta-actions { width: 100%; }
       .cta-actions .btn { flex: 1 1 100%; }
-      .loc-address { font-size: 1.42rem; }
+      .loc-address { font-size: 1.24rem; line-height: 1.45; }
+      .loc-sub { font-size: .88rem; }
+      .loc-school { font-size: .93rem; line-height: 1.65; }
+      .loc-meta li { font-size: .95rem; }
       .loc-actions .btn { flex: 1 1 auto; }
-      .channel { padding: 16px; gap: 12px; }
-      .channel-body strong { font-size: 1.16rem; }
+      .channel { padding: 14px; gap: 12px; }
+      .channel-body strong { font-size: 1.08rem; }
+      .channel-body span { font-size: .86rem; }
+      .channel-body strong { overflow-wrap: break-word; }
       .footer-inner { flex-direction: column; }
+      .site-footer { margin-top: 48px; font-size: .82rem; }
+      .hero-actions .btn { flex: 1 1 100%; }
     }
     @media (max-width: 380px) {
-      .header-cta { padding: 8px 12px; font-size: .8rem; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 32px; height: 32px; font-size: .78rem; }
+      .brand-text strong { font-size: .9rem; }
+      .header-cta { padding: 7px 11px; font-size: .78rem; }
+      .cta-full { display: none; }
+      .cta-short { display: inline; }
       table.schedule td.time { white-space: normal; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -659,42 +736,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "초등학생도 다닐 수 있나요?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "네. 사관에듀학원은 초3~중3(고1)까지 영어·수학을 지도합니다. 초등부는 알파벳 쓰기와 필기 습관, 발음기호·듣기, 품사와 문장성분의 기초부터 시작하고, 수학은 개념 이해와 연산·응용을 아이의 진도에 맞춰 1:1로 수업합니다."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "이름이 ‘사관’인데, 수업 분위기는 어떤가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "이름에서 책임감을 떠올리시는 분들이 있지만, 실제 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편안한 따뜻한 분위기입니다. 아이의 학습 상태를 꼼꼼히 분석해 아이 속도에 맞춘 1:1 밀착 관리로 세심하게 케어하며, 틀려도 편하게 질문할 수 있는 수업을 지향합니다."
+              "text": "이름에서 책임감을 떠올리시는 분들이 있지만, 실제 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편안한 따뜻한 분위기입니다. 아이의 학습 상태를 꼼꼼히 분석해 아이 속도에 맞춘 밀착 관리로 세심하게 케어하며, 틀려도 편하게 질문할 수 있는 수업을 지향합니다."
             }
           },
           {
             "@type": "Question",
-            "name": "무료 1:1 학습진단과 상담은 어떻게 신청하나요?",
+            "name": "수학 수업은 어떻게 진행되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "페이지의 ‘무료 1:1 학습진단 신청’ 버튼을 눌러 구글 폼에 학생 이름, 학년·학교, 관심 과목(영어·수학·영어+수학), 보호자 연락처를 남겨 주시면 확인 후 편하신 시간대에 연락드립니다. 전화 상담은 010-9799-0614로 가능합니다."
+              "text": "20년 경력 수학 원장이 직접 지도합니다. 아이의 현재 수준과 오답 유형을 먼저 파악해 개념 원리부터 유형·심화까지 개별 속도로 진도를 나가며, 수업 뒤 자습석에서 복습과 질문을 바로 이어 갑니다."
             }
           },
           {
             "@type": "Question",
-            "name": "교습비는 얼마이고, 교재비는 별도인가요?",
+            "name": "영어 수업은 어떻게 진행되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "현재 운영 중인 영어·수학 월 교습비는 초등영어1 20만 원, 초등영어2·초등수학 23만 원, 중등영어·중등수학 28만 원, 고등영어·고등수학 34만 8천 원입니다. 교재비 등은 별도이며, 정확한 비용과 수업 구성은 상담에서 안내해 드립니다."
+              "text": "10년 연구로 정리한 학년별 영어교재 로드맵을 바탕으로, 한글 문장성분 분석을 통해 품사·문법·독해의 뼈대를 탄탄하게 잡습니다. 전 사관학교 조교수 영어 원장이 초등 기초부터 예비고1까지 흐름이 끊기지 않게 직접 가르칩니다."
             }
           },
           {
             "@type": "Question",
-            "name": "주차할 수 있나요?",
+            "name": "고등(예비고1) 내신·서술형 대비는 어떻게 하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "네. 사관에듀학원은 파주 운정 목동동 트윈프라자2 503호(KFC 옆)에 있으며, 건물 주차가 가능하고 학원에서 주차비를 지원합니다. 자세한 주차 안내는 학원으로 문의해 주세요."
+              "text": "운정중앙고 등 지역 학교 출제 흐름에 맞춰 문장성분 분석에서 영어 단어 배열로 이어지는 서술형 훈련을 중심으로 대비합니다. 단순히 답을 외우기보다 왜 그 구조가 되는지 스스로 설명할 수 있게 지도해 내신 감점을 줄입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "겨울방학 관리는 어떻게 이루어지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "겨울방학 주간(2027년 1월 11일~15일)을 전후해 학년별 취약 단원을 점검하고 영어·수학 핵심 처방으로 다음 학기 기초를 다집니다. 보강이나 추가 수업이 필요한 학생은 1월 18일 이후 개별적으로 안내해 드립니다."
             }
           }
         ]
@@ -725,7 +802,7 @@
         <a href="#faq">FAQ</a>
         <a href="#location">오시는 길</a>
       </nav>
-      <a class="btn btn-cream btn-small header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 학습진단 신청</a>
+      <a class="btn btn-cream btn-small header-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer"><span class="cta-full">무료 학습진단 신청</span><span class="cta-short">학습진단 신청</span></a>
     </div>
   </header>
 
@@ -738,19 +815,19 @@
           <p class="hero-kicker">파주 운정 목동동 사관에듀학원</p>
           <h1 id="hero-title">실력은 탄탄하게,<br><em>아이 속도에 맞춰</em> 차근차근.</h1>
           <p class="hero-lead">
-            이름은 ‘사관’이지만, 수업은 부드럽습니다. 20년 경력 수학 원장과 10년 연구 영어교재 로드맵의 영어 원장이 직접 1:1로 가르치며,
+            이름은 <span class="nb">‘사관’이지만</span>, 수업은 부드럽습니다. 20년 경력 수학 원장과 10년 연구 영어교재 로드맵의 영어 원장이 직접 가르치며,
             아이의 학습 상태를 먼저 정확히 분석하고 꼼꼼하게 챙깁니다. 이해할 때까지 기다리고 다시 물어볼 수 있는 따뜻한 분위기에서
-            초3~중3(고1)까지 끝까지 함께합니다. 파주 운정 목동동 산내마을, 트윈프라자2 503호(KFC 옆)의 영어·수학 전문 학원입니다.
+            <span class="nb">초3~중3(고1)까지</span> 끝까지 함께합니다. 파주 운정 목동동 산내마을의 영어·수학 전문 학원입니다.
           </p>
           <div class="hero-actions">
             <a class="btn btn-burgundy" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 1:1 학습진단 신청 <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="tel:+821097990614">전화 상담 010-9799-0614</a>
+            <a class="btn btn-ghost" href="tel:+821097990614">전화 상담</a>
           </div>
           <p class="hero-note">전화 문의가 부담스러우시다면 온라인 신청서를 남겨 주세요. 확인 후 편하신 시간대에 연락드립니다.</p>
         </div>
 
         <aside class="hero-card" aria-label="사관에듀학원 기본 정보">
-          <div class="hero-card-ribbon">파주 운정 목동동 · KFC 옆</div>
+          <div class="hero-card-ribbon">파주 운정 목동동</div>
           <p class="hero-card-title">한눈에 보는 사관에듀학원</p>
           <dl class="facts">
             <div><dt>대상</dt><dd>초3~중3(고1)</dd></div>
@@ -768,7 +845,7 @@
       <div class="wrap trust-grid">
         <div class="trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2.5-1 5.5-1 8 0 2.5-1 5.5-1 8 0V19c-2.5-1-5.5-1-8 0-2.5-1-5.5-1-8 0V5.5z"/><path d="M12 5.5V19"/></svg>
-          <span>초3~중3(고1) 영어·수학<br>1:1 원장 직강</span>
+          <span>초3~중3(고1) 영어·수학<br>원장 직강</span>
         </div>
         <div class="trust-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c.8-3.3 3.2-5.1 6.5-5.1s5.7 1.8 6.5 5.1"/></svg>
@@ -789,12 +866,12 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">1:1 원장 직강 · 따뜻한 공부방</p>
-          <h2 id="about-title">‘사관’이라는 이름은 책임감,<br>수업은 아이의 속도에 맞춥니다.</h2>
+          <p class="eyebrow">원장 직강 · 따뜻한 공부방</p>
+          <h2 id="about-title"><span class="nb">‘사관’이라는</span> 이름은 책임감,<br>수업은 아이의 속도에 맞춥니다.</h2>
           <p class="lead">
-            사관에듀학원은 파주 운정 목동동 산내마을, 트윈프라자2 503호(KFC 옆)에 자리한 초3~중3(고1) 영어·수학 학원입니다.
-            이름은 ‘사관’이지만, 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편한 따뜻한 분위기입니다. 진도보다 먼저 아이의 학습 상태를 정확히 분석하고, 아이의 호흡에 맞춰 1:1 진도를 설계하며,
-            같은 선생님이 초3~중3(고1)까지 끝까지 함께합니다. 청암초·산들초·산내중·운정중앙고 등 인근 학교 학생들이 통학하기 편한 위치입니다.
+            사관에듀학원은 파주 운정 목동동 산내마을에 자리한 초3~중3(고1) 영어·수학 학원입니다.
+            이름은 <span class="nb">‘사관’이지만</span>, 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편한 따뜻한 분위기입니다. 진도보다 먼저 아이의 학습 상태를 정확히 분석하고, 아이의 호흡에 맞춰 개별 진도를 설계하며,
+            같은 선생님이 <span class="nb">초3~중3(고1)까지</span> 끝까지 함께합니다. 산내초·산들초·청암초·산내중·운정중앙고 등 인근 학교 학생들이 통학하기 편한 위치입니다.
           </p>
         </div>
 
@@ -809,7 +886,7 @@
             <li class="process-step">
               <span class="step-num" aria-hidden="true">02</span>
               <h3>맞춤 진도 설계</h3>
-              <p>아이 속도에 맞춘 1:1 진도와 교재를 배정합니다.</p>
+              <p>아이 속도에 맞춘 개별 진도와 교재를 배정합니다.</p>
             </li>
             <li class="process-step">
               <span class="step-num" aria-hidden="true">03</span>
@@ -838,7 +915,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
             </div>
             <h3>이해될 때까지, 아이 속도에 맞춰</h3>
-            <p>진도만 앞서 나가기보다 개념이 잡힐 때까지 확인합니다. 설명은 아이 눈높이에 맞춰 차근차근, 질문은 편하게. 1:1 개별 진도로 아이의 호흡에 맞춰 수업을 이어 갑니다.</p>
+            <p>진도만 앞서 나가기보다 개념이 잡힐 때까지 확인합니다. 설명은 아이 눈높이에 맞춰 차근차근, 질문은 편하게. 개별 맞춤 진도로 아이의 호흡에 맞춰 수업을 이어 갑니다.</p>
           </article>
 
           <article class="feature-card">
@@ -882,7 +959,7 @@
           </div>
           <ol class="principle-list">
             <li>
-              <div><strong>수준·성향 맞춤 1:1 진도</strong><span>현재 수준과 성향, 취약 단원을 먼저 분석하고 아이에게 꼭 맞는 교재와 1:1 진도로 설계합니다.</span></div>
+              <div><strong>수준·성향 맞춤 1:1 진도</strong><span>현재 수준과 성향, 취약 단원을 먼저 분석하고 아이에게 꼭 맞는 교재와 개별 진도로 설계합니다.</span></div>
             </li>
             <li>
               <div><strong>한글 문장성분 분석 서술형</strong><span>무작정 외우는 대신 한글 문장을 문장성분으로 먼저 쪼개어 영작과 서술형의 원리를 잡습니다.</span></div>
@@ -891,7 +968,7 @@
               <div><strong>10년 연구 영어교재 로드맵</strong><span>10년 연구로 정리한 영어교재 로드맵으로 초등 기초부터 예비고1 모의고사까지 단계별로 이어 갑니다.</span></div>
             </li>
             <li>
-              <div><strong>개념부터 심화까지 수학 원장 직강</strong><span>20년 경력 수학 원장이 개념 원리부터 유형·심화까지 1:1 눈높이 진단과 오답 분석으로 단단하게 지도합니다.</span></div>
+              <div><strong>개념부터 심화까지 수학 원장 직강</strong><span>20년 경력 수학 원장이 개념 원리부터 유형·심화까지 눈높이 진단과 오답 분석으로 단단하게 지도합니다.</span></div>
             </li>
             <li>
               <div><strong>수업 후 자습·질문 연계</strong><span>원장 직강 후 배운 내용을 바로 카페형 자습실에서 복습하고, 막히는 문제는 그날 바로 질문해 해결합니다.</span></div>
@@ -907,7 +984,7 @@
             <span class="role-pill">영어 원장</span>
             <h3>문장의 구조를 이해하면,<br>영어가 쉬워집니다.</h3>
             <ul class="cred-list">
-              <li>육군사관학교 졸업 · 정치외교학 박사수료</li>
+              <li>육군사관학교 졸업 · 박사수료</li>
               <li>전(前) 사관학교 조교수</li>
               <li>10년 연구 영어교재 로드맵</li>
             </ul>
@@ -920,9 +997,9 @@
             <ul class="cred-list">
               <li>중앙대학교 졸업</li>
               <li>수학 지도 경력 20년</li>
-              <li>개념 원리부터 유형·심화까지 1:1 직강</li>
+              <li>개념 원리부터 유형·심화까지 원장 직강</li>
             </ul>
-            <p>진도만 빼는 선행이 아니라 개념 원리부터 유형·심화까지 함께 잡는 1:1 맞춤형 수학 수업을 합니다. 1:1 눈높이 진단과 오답 분석으로 약한 부분을 꼼꼼하게 채워 주며, 반별 정원 8명으로 운영해 레벨 테스트 후 아이에게 맞는 시간표와 교재를 정합니다.</p>
+            <p>진도만 빼는 선행이 아니라 개념 원리부터 유형·심화까지 함께 잡는 맞춤형 수학 수업을 합니다. 눈높이 진단과 오답 분석으로 약한 부분을 꼼꼼하게 채워 주며, 반별 정원 8명으로 운영해 레벨 테스트 후 아이에게 맞는 시간표와 교재를 정합니다.</p>
           </article>
         </div>
       </div>
@@ -934,7 +1011,7 @@
         <div class="section-head">
           <p class="eyebrow">실제 학원 공간</p>
           <h2 id="gallery-title">사진으로 먼저 둘러보는<br>사관에듀학원</h2>
-          <p class="lead">아이들이 실제로 수업하고 머무는 공간을 직접 촬영한 사진으로 소개합니다. 넓게 열린 영어 강의실, 1:1 수학 강의실, 유리문으로 분리된 카페형 자습실, 그리고 상담이 이어지는 로비까지.</p>
+          <p class="lead">아이들이 실제로 수업하고 머무는 공간을 직접 촬영한 사진으로 소개합니다. 넓게 열린 영어 강의실, 수학 강의실, 유리문으로 분리된 카페형 자습실, 그리고 상담이 이어지는 로비까지.</p>
         </div>
 
         <div class="gallery-grid">
@@ -944,17 +1021,17 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">01</span>
-              <span><strong>영어 강의실</strong>화이트보드와 넓은 책상이 있는 대형 강의실. 초3~중3(고1)까지 영어 수업이 진행됩니다.</span>
+              <span><strong>영어 강의실</strong>화이트보드와 넓은 책상이 있는 대형 강의실. <span class="nb">초3~중3(고1)까지</span> 영어 수업이 진행됩니다.</span>
             </figcaption>
           </figure>
 
           <figure class="gallery-item">
             <div class="gallery-photo">
-              <img src="images/math-classroom-1to1.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 목동동 사관에듀학원 1:1 수학 강의실 — 칸막이 개인 책상과 중앙 테이블">
+              <img src="images/math-classroom-1to1.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 목동동 사관에듀학원 수학 강의실 — 칸막이 개인 책상과 중앙 테이블">
             </div>
             <figcaption class="gallery-caption">
               <span class="num">02</span>
-              <span><strong>1:1 수학 강의실</strong>칸막이 개인 책상과 중앙 테이블이 있는 1:1 수업 공간. 20년 경력 수학 원장이 직접 지도합니다.</span>
+              <span><strong>수학 강의실</strong>칸막이 개인 책상과 중앙 테이블이 있는 개별 수업 공간. 20년 경력 수학 원장이 직접 지도합니다.</span>
             </figcaption>
           </figure>
 
@@ -974,7 +1051,7 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">04</span>
-              <span><strong>로비 · 상담 공간</strong>원목 상담 테이블이 있는 로비. 무료 1:1 학습진단 상담이 이곳에서 시작됩니다.</span>
+              <span><strong>로비 · 상담 공간</strong>원목 상담 테이블이 있는 로비. 무료 학습진단 상담이 이곳에서 시작됩니다.</span>
             </figcaption>
           </figure>
         </div>
@@ -991,8 +1068,8 @@
       <div class="wrap">
         <div class="section-head">
           <p class="eyebrow">학년별 학습 로드맵</p>
-          <h2 id="programs-title">초3~중3(고1)까지,<br>학년마다 필요한 것을 차근차근</h2>
-          <p class="lead">같은 영어·수학이라도 학년마다 챙겨야 할 지점은 다릅니다. 10년 연구 영어교재 로드맵으로 초등은 기초와 습관, 중등은 내신 서술형과 구문독해, 예비고1은 고등 내신과 모의고사의 첫 단추를 잡습니다. 수학은 개념 원리부터 유형·심화까지 20년 경력 수학 원장이 1:1로 지도합니다.</p>
+          <h2 id="programs-title"><span class="nb">초3~중3(고1)까지</span>,<br>학년마다 필요한 것을 차근차근</h2>
+          <p class="lead">같은 영어·수학이라도 학년마다 챙겨야 할 지점은 다릅니다. 10년 연구 영어교재 로드맵으로 초등은 기초와 습관, 중등은 내신 서술형과 구문독해, 예비고1은 고등 내신과 모의고사의 첫 단추를 잡습니다. 수학은 개념 원리부터 유형·심화까지 20년 경력 수학 원장이 직접 지도합니다.</p>
         </div>
 
         <div class="roadmap">
@@ -1014,7 +1091,7 @@
               <span class="subject-label">MATH</span>
               <h4>개념 이해 + 연산·응용</h4>
               <ul>
-                <li>개념을 이해한 뒤 연산과 응용으로 이어지는 1:1 진도</li>
+                <li>개념을 이해한 뒤 연산과 응용으로 이어지는 개별 진도</li>
                 <li>아이의 수준과 속도에 맞춘 개별 지도</li>
               </ul>
             </div>
@@ -1036,10 +1113,10 @@
             </div>
             <div class="subject-block">
               <span class="subject-label">MATH</span>
-              <h4>20년 경력 원장 직강 1:1 심화</h4>
+              <h4>20년 경력 원장 직강 맞춤 심화</h4>
               <ul>
                 <li>학생마다 다른 진도와 교재로 진행하는 맞춤 수업</li>
-                <li>개념과 심화를 함께 잡는 1:1 개별 진도</li>
+                <li>개념과 심화를 함께 잡는 개별 진도</li>
               </ul>
             </div>
           </article>
@@ -1099,7 +1176,7 @@
             </div>
             <div class="mini-card mini-card--note">
               <h4>어떤 반이 맞을지 모르겠다면</h4>
-              <p>무료 1:1 학습진단으로 현재 학년과 학습 상황을 확인한 뒤, 아이에게 맞는 반과 시작점을 함께 정합니다.</p>
+              <p>무료 학습진단으로 현재 학년과 학습 상황을 확인한 뒤, 아이에게 맞는 반과 시작점을 함께 정합니다.</p>
             </div>
           </div>
         </div>
@@ -1189,7 +1266,7 @@
         <p class="tuition-foot">
           <strong>위 표는 2026년 6월 30일 기준 교육청에 공개된 신고 교습비(1인당 월 교습비)입니다.</strong>
           교재비 등은 별도이며, 이후 금액이 바뀌었을 수 있습니다. 실제 수강 전 최신 교습비와 세부 비용, 수업 구성은
-          학원 상담(010-9799-0614)으로 확인해 주세요.
+          학원 상담으로 확인해 주세요.
         </p>
       </div>
     </section>
@@ -1200,44 +1277,44 @@
         <div class="section-head">
           <p class="eyebrow">자주 묻는 질문</p>
           <h2 id="faq-title">학부모님이 가장 많이 묻는 것들</h2>
-          <p class="lead">상담 전에 궁금한 점을 먼저 확인해 보세요. 더 궁금한 점은 전화나 무료 1:1 학습진단으로 편하게 물어보실 수 있습니다.</p>
+          <p class="lead">상담 전에 궁금한 점을 먼저 확인해 보세요. 더 궁금한 점은 전화나 무료 학습진단으로 편하게 물어보실 수 있습니다.</p>
         </div>
 
         <div class="faq-list">
           <article class="faq-item">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>초등학생도 다닐 수 있나요?</span></h3>
-            <p class="faq-a">네. 사관에듀학원은 초3~중3(고1)까지 영어·수학을 지도합니다. 초등부는 알파벳 쓰기와 필기 습관, 발음기호·듣기, 품사와 문장성분의 기초부터 시작하고, 수학은 개념 이해와 연산·응용을 아이의 진도에 맞춰 1:1로 수업합니다.</p>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>이름이 <span class="nb">‘사관’인데</span>, 수업 분위기는 어떤가요?</span></h3>
+            <p class="faq-a">이름에서 책임감을 떠올리시는 분들이 있지만, 실제 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편안한 따뜻한 분위기입니다. 아이의 학습 상태를 꼼꼼히 분석해 아이 속도에 맞춘 밀착 관리로 세심하게 케어하며, 틀려도 편하게 질문할 수 있는 수업을 지향합니다.</p>
           </article>
 
           <article class="faq-item">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>이름이 ‘사관’인데, 수업 분위기는 어떤가요?</span></h3>
-            <p class="faq-a">이름에서 책임감을 떠올리시는 분들이 있지만, 실제 교실은 아이가 이해될 때까지 기다려 주고 질문하기 편안한 따뜻한 분위기입니다. 아이의 학습 상태를 꼼꼼히 분석해 아이 속도에 맞춘 1:1 밀착 관리로 세심하게 케어하며, 틀려도 편하게 질문할 수 있는 수업을 지향합니다.</p>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>수학 수업은 어떻게 진행되나요?</span></h3>
+            <p class="faq-a">20년 경력 수학 원장이 직접 지도합니다. 아이의 현재 수준과 오답 유형을 먼저 파악해 개념 원리부터 유형·심화까지 개별 속도로 진도를 나가며, 수업 뒤 자습석에서 복습과 질문을 바로 이어 갑니다.</p>
           </article>
 
           <article class="faq-item">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>무료 1:1 학습진단과 상담은 어떻게 신청하나요?</span></h3>
-            <p class="faq-a">페이지의 ‘무료 1:1 학습진단 신청’ 버튼을 눌러 구글 폼에 학생 이름, 학년·학교, 관심 과목(영어·수학·영어+수학), 보호자 연락처를 남겨 주시면 확인 후 편하신 시간대에 연락드립니다. 전화 상담은 010-9799-0614로 가능합니다.</p>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>영어 수업은 어떻게 진행되나요?</span></h3>
+            <p class="faq-a">10년 연구로 정리한 학년별 영어교재 로드맵을 바탕으로, 한글 문장성분 분석을 통해 품사·문법·독해의 뼈대를 탄탄하게 잡습니다. 전 사관학교 조교수 영어 원장이 초등 기초부터 예비고1까지 흐름이 끊기지 않게 직접 가르칩니다.</p>
           </article>
 
           <article class="faq-item">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>교습비는 얼마이고, 교재비는 별도인가요?</span></h3>
-            <p class="faq-a">현재 운영 중인 영어·수학 월 교습비는 초등영어1 20만 원, 초등영어2·초등수학 23만 원, 중등영어·중등수학 28만 원, 고등영어·고등수학 34만 8천 원입니다. 교재비 등은 별도이며, 정확한 비용과 수업 구성은 상담에서 안내해 드립니다.</p>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>고등(예비고1) 내신·서술형 대비는 어떻게 하나요?</span></h3>
+            <p class="faq-a">운정중앙고 등 지역 학교 출제 흐름에 맞춰 문장성분 분석에서 영어 단어 배열로 이어지는 서술형 훈련을 중심으로 대비합니다. 단순히 답을 외우기보다 왜 그 구조가 되는지 스스로 설명할 수 있게 지도해 내신 감점을 줄입니다.</p>
           </article>
 
           <article class="faq-item">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>주차할 수 있나요?</span></h3>
-            <p class="faq-a">네. 사관에듀학원은 파주 운정 목동동 트윈프라자2 503호(KFC 옆)에 있으며, 건물 주차가 가능하고 학원에서 주차비를 지원합니다. 자세한 주차 안내는 학원으로 문의해 주세요.</p>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span>겨울방학 관리는 어떻게 이루어지나요?</span></h3>
+            <p class="faq-a">겨울방학 주간(2027년 1월 11일~15일)을 전후해 학년별 취약 단원을 점검하고 영어·수학 핵심 처방으로 다음 학기 기초를 다집니다. 보강이나 추가 수업이 필요한 학생은 1월 18일 이후 개별적으로 안내해 드립니다.</p>
           </article>
         </div>
 
         <div class="cta-band">
           <div>
             <strong>우리 아이에게 맞는 시작점이 궁금하신가요?</strong>
-            <small>무료 1:1 학습진단으로 현재 학년과 학습 상황을 확인해 드립니다.</small>
+            <small>무료 학습진단으로 현재 학년과 학습 상황을 확인해 드립니다.</small>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-cream" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 1:1 학습진단 신청</a>
-            <a class="btn btn-ghost" href="tel:+821097990614">010-9799-0614 전화</a>
+            <a class="btn btn-cream" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 학습진단 신청</a>
+            <a class="btn btn-ghost" href="tel:+821097990614">전화 상담</a>
           </div>
         </div>
       </div>
@@ -1252,7 +1329,7 @@
             <h2 id="location-title">파주 운정 목동동,<br>KFC 옆 트윈프라자2 503호</h2>
             <p class="loc-address" style="margin-top:22px;">경기도 파주시 교하로159번길 7,<br>트윈프라자2 503호 (목동동)</p>
             <p class="loc-sub">사관에듀학원 · 파주교육지원청 등록 제2144호</p>
-            <p class="loc-school">산내마을 중심, 청암초·산들초·산내중·운정중앙고 학생들이 통학하기 편한 위치입니다.</p>
+            <p class="loc-school">산내마을 중심, 산내초·산들초·청암초·산내중·운정중앙고 학생들이 통학하기 편한 위치입니다.</p>
 
             <ul class="loc-meta">
               <li>
@@ -1262,10 +1339,6 @@
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>
                 <span>운영시간 월~금 11:00 ~ 22:00<br>수업 시간표는 상담으로 안내해 드립니다.</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.2 6.5-10.2a6.5 6.5 0 1 0-13 0C5.5 15.8 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
-                <span>건물 주차 가능 · 학원 주차비 지원</span>
               </li>
             </ul>
 
@@ -1279,7 +1352,7 @@
             <a class="channel channel--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">
               <span class="channel-icon" aria-hidden="true">폼</span>
               <span class="channel-body">
-                <strong>무료 1:1 학습진단 신청</strong>
+                <strong>무료 학습진단 신청</strong>
                 <span>구글 폼에서 1분이면 간단히 남길 수 있습니다</span>
               </span>
               <span class="channel-arrow" aria-hidden="true">→</span>
@@ -1324,7 +1397,7 @@
             <a class="channel" href="tel:+821097990614">
               <span class="channel-icon" aria-hidden="true">TEL</span>
               <span class="channel-body">
-                <strong>전화 상담 010-9799-0614</strong>
+                <strong>전화 상담</strong>
                 <span>전화 문의가 부담스러우시면 온라인 신청을 이용해 주세요</span>
               </span>
               <span class="channel-arrow" aria-hidden="true">→</span>
