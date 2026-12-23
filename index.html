@@ -153,10 +153,6 @@
     .btn:hover { transform: translateY(-1px); }
     .btn-primary { background: var(--green); color: #fff; box-shadow: 0 12px 26px -12px rgba(20, 42, 28, .6); }
     .btn-primary:hover { background: var(--green-dark); }
-    .btn-glass { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .78); color: #fff; }
-    .btn-glass:hover { background: #fff; color: var(--green-dark); border-color: #fff; }
-    .btn-white { background: #fff; color: var(--green-dark); }
-    .btn-white:hover { background: #f2f7f2; }
     .btn-outline { background: transparent; border-color: rgba(47, 90, 56, .45); color: var(--green-dark); }
     .btn-outline:hover { background: var(--green); border-color: var(--green); color: #fff; }
     .btn-small { padding: 9px 16px; font-family: var(--sans); font-weight: 700; font-size: .9rem; }
@@ -403,24 +399,11 @@
     .roadmap-card--featured .subject-block:nth-of-type(2) li::before { background: rgba(255, 255, 255, .8); }
 
     /* ---------- Timetable ---------- */
-    .timetable-wrap { display: grid; grid-template-columns: 1.38fr .62fr; gap: 24px; margin-top: 28px; align-items: start; }
+    .timetable-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 28px auto 0; max-width: 860px; align-items: start; }
     .card-panel { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 30px 26px; box-shadow: var(--shadow); }
     .card-panel h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .panel-sub { margin: 0 0 18px; font-size: 1.03rem; line-height: 1.76; color: var(--muted); }
-    table.schedule { width: 100%; border-collapse: collapse; font-size: .9rem; }
-    table.schedule th { padding: 0 10px 9px; text-align: left; font-size: .84rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1px solid var(--line); }
-    table.schedule td { padding: 12px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
-    table.schedule tbody tr:last-child td { border-bottom: 0; }
-    table.schedule td.day { font-weight: 700; color: var(--green); white-space: nowrap; }
-    table.schedule td.cls { font-weight: 600; color: var(--ink); }
-    table.schedule td.time { font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .panel-stack { display: grid; gap: 20px; }
-    .mini-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px 24px; box-shadow: var(--shadow-soft); }
-    .mini-card h4 { margin: 0 0 8px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; color: var(--heading); letter-spacing: -0.005em; -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .mini-card p { margin: 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
-    .mini-card--note { background: var(--green-soft); border-color: transparent; box-shadow: none; }
-    .mini-card--note h4 { color: var(--heading); }
-    .mini-card--note p { color: #3d5145; }
+    .timetable-img { display: block; width: 100%; max-width: 808px; height: auto; margin: 0 auto; border-radius: 14px; }
 
     /* ---------- Gallery ---------- */
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 28px; }
@@ -476,14 +459,6 @@
       font-family: var(--sans); font-weight: 700; font-size: .84rem;
     }
     .faq-a { margin: 10px 0 0 40px; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
-    .cta-band {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      margin-top: 36px; padding: 28px 32px; border-radius: var(--radius);
-      background: linear-gradient(135deg, #33603e 0%, #2a5033 100%); color: #fff;
-    }
-    .cta-band strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.005em; line-height: 1.4; -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .cta-band small { display: block; margin-top: 6px; font-size: 1.03rem; line-height: 1.76; color: rgba(255, 255, 255, .86); }
-    .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* ---------- Location & channels ---------- */
     .section--location { padding-top: 48px; padding-bottom: 112px; }
@@ -641,14 +616,7 @@
       .card-panel { padding: 20px 14px; border-radius: 16px; }
       .card-panel h3 { font-size: 1.08rem; line-height: 1.4; }
       .panel-sub { font-size: .9rem; margin-bottom: 14px; }
-      table.schedule { font-size: .84rem; }
-      table.schedule th, table.schedule td { padding-left: 5px; padding-right: 5px; }
-      table.schedule th { font-size: .84rem; }
-      table.schedule td { padding-top: 9px; padding-bottom: 9px; }
-      .panel-stack { gap: 12px; }
-      .mini-card { padding: 18px 16px 20px; border-radius: 13px; }
-      .mini-card h4 { font-size: 1.08rem; line-height: 1.4; }
-      .mini-card p { font-size: .9rem; line-height: 1.76; }
+      .timetable-img { border-radius: 10px; }
       .gallery-photo { border-radius: 13px; }
       .gallery-caption { gap: 9px; margin-top: 11px; font-size: .9rem; line-height: 1.76; }
       .gallery-caption .num { font-size: .84rem; }
@@ -667,11 +635,6 @@
       .faq-q { gap: 8px; font-size: 1.08rem; line-height: 1.4; }
       .q-badge { width: 23px; height: 23px; font-size: .84rem; margin-top: 1px; border-radius: 7px; }
       .faq-a { margin: 10px 0 0 0; font-size: .9rem; line-height: 1.76; }
-      .cta-band { margin-top: 26px; padding: 22px 18px; border-radius: 16px; gap: 14px; }
-      .cta-band strong { font-size: 1.08rem; line-height: 1.4; }
-      .cta-band small { font-size: .9rem; line-height: 1.76; }
-      .cta-actions { width: 100%; }
-      .cta-actions .btn { flex: 1 1 100%; }
       .section--location { padding-top: 32px; padding-bottom: 72px; }
       .loc-grid { gap: 28px; }
       .loc-address { margin-top: 14px; font-size: 1.08rem; line-height: 1.5; }
@@ -702,7 +665,6 @@
       .header-cta { padding: 6px 10px; font-size: .82rem; }
       .cta-full { display: none; }
       .cta-short { display: inline; }
-      table.schedule td.time { white-space: normal; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -776,8 +738,8 @@
             { "@type": "Offer", "name": "초등수학", "category": "수학·초등", "price": "230000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "초등수학", "description": "초등 수학 · 월 23만 원 · 월 교습시간 1,187분" } },
             { "@type": "Offer", "name": "중등영어", "category": "영어·중등", "price": "280000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "중등영어", "description": "중등 영어 · 월 28만 원 · 월 교습시간 1,316분" } },
             { "@type": "Offer", "name": "중등수학", "category": "수학·중등", "price": "280000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "중등수학", "description": "중등 수학 · 월 28만 원 · 월 교습시간 1,316분" } },
-            { "@type": "Offer", "name": "고등영어", "category": "영어·고등", "price": "348000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "고등영어", "description": "고등 영어 · 월 34만 8천 원 · 월 교습시간 1,548분" } },
-            { "@type": "Offer", "name": "고등수학", "category": "수학·고등", "price": "348000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "고등수학", "description": "고등 수학 · 월 34만 8천 원 · 월 교습시간 1,548분" } }
+            { "@type": "Offer", "name": "고등영어", "category": "영어·고등", "price": "340000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "고등영어", "description": "고등 영어 · 월 34만 원 · 월 교습시간 1,548분" } },
+            { "@type": "Offer", "name": "고등수학", "category": "수학·고등", "price": "340000", "priceCurrency": "KRW", "itemOffered": { "@type": "Course", "name": "고등수학", "description": "고등 수학 · 월 34만 원 · 월 교습시간 1,548분" } }
           ]
         }
       },
@@ -1261,30 +1223,7 @@
           <div class="card-panel">
             <h3><span class="hl-butter">2027학년도 영어 수업 시간표</span></h3>
             <p class="panel-sub">2026년 12월 기준 안내입니다. 학년·수준에 맞는 반은 상담으로 안내해 드립니다.</p>
-            <table class="schedule">
-              <thead>
-                <tr><th scope="col">요일</th><th scope="col">반</th><th scope="col">시간</th></tr>
-              </thead>
-              <tbody>
-                <tr><td class="day" rowspan="4">월·금</td><td class="cls">초등B</td><td class="time">14:30 ~ 16:00</td></tr>
-                <tr><td class="cls">초등C</td><td class="time">16:00 ~ 17:30</td></tr>
-                <tr><td class="cls">중등1</td><td class="time">17:30 ~ 19:00</td></tr>
-                <tr><td class="cls">고등(운정중앙고)</td><td class="time">19:00 ~ 22:00</td></tr>
-                <tr><td class="day" rowspan="3">수</td><td class="cls">초등B</td><td class="time">14:00 ~ 15:40</td></tr>
-                <tr><td class="cls">초등C</td><td class="time">15:40 ~ 17:20</td></tr>
-                <tr><td class="cls">중등1</td><td class="time">17:20 ~ 19:00</td></tr>
-                <tr><td class="day" rowspan="3">화·목</td><td class="cls">초등A</td><td class="time">15:00 ~ 17:00</td></tr>
-                <tr><td class="cls">중등2</td><td class="time">17:00 ~ 19:30</td></tr>
-                <tr><td class="cls">중등3</td><td class="time">19:30 ~ 22:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="panel-stack">
-            <div class="mini-card">
-              <h4><span class="hl-butter">수학 수업 안내</span></h4>
-              <p>반별 정원 8명. 레벨 테스트 후 아이의 수준과 일정에 맞는 시간표와 교재를 정합니다.</p>
-            </div>
+            <img class="timetable-img" src="images/timetable-2027.jpg" width="808" height="628" loading="lazy" decoding="async" alt="2027학년도 사관에듀학원 영어·수학 수업 시간표 안내 — 월·금: 초등B 2:30~4:00, 초등C 4:00~5:30, 중등1 5:30~7:00, 고등(운정중앙고) 7:00~10:00 / 수: 초등B 2:00~3:40, 초등C 3:40~5:20, 중등1 5:20~7:00 / 화·목: 초등A 3:00~5:00, 중등2 5:00~7:30, 중등3 7:30~10:00 / 수학수업: 반별 정원 8명, 테스트 후 시간표 및 교재 결정">
           </div>
         </div>
       </div>
@@ -1331,7 +1270,7 @@
               <tr>
                 <td><span class="course"><i class="dot dot--math"></i>고등수학</span></td>
                 <td class="target">고등</td>
-                <td class="price num">34만 8천 원</td>
+                <td class="price num">34만 원</td>
                 <td class="hours num">1,548분</td>
               </tr>
               <tr>
@@ -1355,7 +1294,7 @@
               <tr>
                 <td><span class="course"><i class="dot dot--eng"></i>고등영어</span></td>
                 <td class="target">고등</td>
-                <td class="price num">34만 8천 원</td>
+                <td class="price num">34만 원</td>
                 <td class="hours num">1,548분</td>
               </tr>
             </tbody>
@@ -1393,17 +1332,6 @@
             <p class="faq-a">운정중앙고 등 지역 학교 출제 흐름에 맞춰 문장성분 분석에서 영어 단어 배열로 이어지는 서술형 훈련을 중심으로 대비합니다. 단순히 답을 외우기보다 왜 그 구조가 되는지 스스로 설명할 수 있게 지도해 내신 감점을 줄입니다.</p>
           </article>
 
-        </div>
-
-        <div class="cta-band">
-          <div>
-            <strong>우리 아이에게 맞는 시작점이 궁금하신가요?</strong>
-            <small>무료 학습진단으로 현재 학년과 학습 상황을 확인해 드립니다.</small>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-white" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5RqO_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 학습진단 신청</a>
-            <a class="btn btn-glass" href="tel:+821097990614">전화 상담</a>
-          </div>
         </div>
       </div>
     </section>
