@@ -476,15 +476,12 @@
 
     /* ---------- Location & channels ---------- */
     .section--location { padding-top: 48px; padding-bottom: 112px; }
-    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
-    .loc-grid .eyebrow { margin-bottom: 12px; }
     .section--location h2 { text-align: left; }
     .loc-address { margin: 20px 0 8px; font-family: var(--display); font-weight: 500; font-size: 1.48rem; line-height: 1.5; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .loc-meta { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
     .loc-meta li { display: flex; gap: 10px; align-items: flex-start; font-size: 1.03rem; line-height: 1.76; color: #3d4a43; }
     .loc-meta svg { width: 19px; height: 19px; flex: none; margin-top: 3px; color: var(--green); }
     .loc-meta a { color: var(--green); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(47, 90, 56, .35); }
-    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .channels { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .channel {
       display: flex; align-items: center; gap: 14px; padding: 15px 18px;
@@ -546,7 +543,6 @@
       .principles { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .roadmap { grid-template-columns: minmax(0, 1fr); }
       .timetable-wrap { grid-template-columns: minmax(0, 1fr); }
-      .loc-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
       body { font-size: 14.4px; line-height: 1.76; }
@@ -654,11 +650,9 @@
       .faq-more { margin-top: 18px; }
       .faq-more .btn { width: 100%; padding: 11px 18px; font-size: .86rem; }
       .section--location { padding-top: 32px; padding-bottom: 72px; }
-      .loc-grid { gap: 28px; }
       .loc-address { margin-top: 14px; font-size: 1.08rem; line-height: 1.5; }
       .loc-meta { margin-top: 18px; gap: 12px; }
       .loc-meta li { font-size: .9rem; line-height: 1.76; }
-      .loc-actions .btn { flex: 1 1 auto; }
       .channels { gap: 12px; }
       .channel { padding: 13px 14px; gap: 11px; border-radius: 12px; }
       .channel-icon { width: 31px; height: 31px; border-radius: 8px; font-size: .8rem; }
@@ -1377,61 +1371,52 @@
     <!-- ===================== 5. 오시는 길 & 채널 ===================== -->
     <section class="section section--mist section--location" id="location" aria-labelledby="location-title">
       <div class="wrap">
-        <div class="loc-grid">
-          <div>
-            <h2 class="sr-only" id="location-title">오시는 길</h2>
-            <div class="loc-actions">
-              <a class="btn btn-primary btn-small" href="https://place.map.kakao.com/1756092829" target="_blank" rel="noopener noreferrer">카카오맵에서 보기</a>
-              <a class="btn btn-outline btn-small" href="https://map.naver.com/v5/entry/place/2006991469" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
-            </div>
-          </div>
+        <h2 class="sr-only" id="location-title">오시는 길</h2>
+        <div class="channels" aria-label="상담 및 소식 채널">
+          <a class="channel channel--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true">폼</span>
+            <span class="channel-body">
+              <strong>무료 학습진단 신청</strong>
+              <span>구글 폼에서 1분이면 간단히 남길 수 있습니다.</span>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
 
-          <div class="channels" aria-label="상담 및 소식 채널">
-            <a class="channel channel--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">
-              <span class="channel-icon" aria-hidden="true">폼</span>
-              <span class="channel-body">
-                <strong>무료 학습진단 신청</strong>
-                <span>구글 폼에서 1분이면 간단히 남길 수 있습니다.</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">→</span>
-            </a>
+          <a class="channel" href="https://www.instagram.com/english_math_academy/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true">IG</span>
+            <span class="channel-body">
+              <strong>인스타그램</strong>
+              <span>실제 수업 영상과 학원 소식을 만나 보세요.</span>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a class="channel" href="https://www.instagram.com/english_math_academy/" target="_blank" rel="noopener noreferrer">
-              <span class="channel-icon" aria-hidden="true">IG</span>
-              <span class="channel-body">
-                <strong>인스타그램</strong>
-                <span>실제 수업 영상과 학원 소식을 만나 보세요.</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">→</span>
-            </a>
+          <a class="channel" href="https://blog.naver.com/love00cuscm" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true">N</span>
+            <span class="channel-body">
+              <strong>네이버 블로그</strong>
+              <span>수업 이야기와 학원 소개 글을 자세히 볼 수 있습니다.</span>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a class="channel" href="https://blog.naver.com/love00cuscm" target="_blank" rel="noopener noreferrer">
-              <span class="channel-icon" aria-hidden="true">N</span>
-              <span class="channel-body">
-                <strong>네이버 블로그</strong>
-                <span>수업 이야기와 학원 소개 글을 자세히 볼 수 있습니다.</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">→</span>
-            </a>
+          <a class="channel" href="https://www.daangn.com/kr/local-profile/20337540/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true">당근</span>
+            <span class="channel-body">
+              <strong>당근 비즈프로필</strong>
+              <span>동네 이웃에게 전하는 학원 소식과 수업 이야기를 볼 수 있습니다.</span>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
 
-            <a class="channel" href="https://www.daangn.com/kr/local-profile/20337540/" target="_blank" rel="noopener noreferrer">
-              <span class="channel-icon" aria-hidden="true">당근</span>
-              <span class="channel-body">
-                <strong>당근 비즈프로필</strong>
-                <span>동네 이웃에게 전하는 학원 소식과 수업 이야기를 볼 수 있습니다.</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">→</span>
-            </a>
-
-            <a class="channel" href="https://map.naver.com/v5/entry/place/2006991469" target="_blank" rel="noopener noreferrer">
-              <span class="channel-icon" aria-hidden="true">MAP</span>
-              <span class="channel-body">
-                <strong>네이버 플레이스</strong>
-                <span>위치·사진 정보를 확인하세요.</span>
-              </span>
-              <span class="channel-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
+          <a class="channel" href="https://map.naver.com/v5/entry/place/2006991469" target="_blank" rel="noopener noreferrer">
+            <span class="channel-icon" aria-hidden="true">MAP</span>
+            <span class="channel-body">
+              <strong>네이버 플레이스</strong>
+              <span>위치·사진 정보를 확인하세요.</span>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
