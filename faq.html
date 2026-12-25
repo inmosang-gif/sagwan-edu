@@ -366,10 +366,13 @@
       .footer-inner { flex-direction: column; gap: 12px; }
       .footer-reg strong { font-size: 1.08rem; }
     }
+    @media (max-width: 480px) {
+      .brand-text strong { font-size: clamp(11px, 4vw, 15.5px); }
+      .header-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+    }
     @media (max-width: 380px) {
       .brand { gap: 7px; }
       .brand-mark { width: 28px; height: 28px; }
-      .brand-text strong { font-size: 1.06rem; }
       .header-cta { padding: 6px 10px; font-size: .82rem; }
       .cta-full { display: none; }
       .cta-short { display: inline; }
@@ -653,8 +656,7 @@
       <a class="brand" href="./" aria-label="사관에듀학원 홈으로">
         <img class="brand-mark" src="favicon-96x96.png?v=20261225c" width="40" height="40" alt="사관에듀학원" decoding="async">
         <span class="brand-text">
-          <strong>사관에듀학원</strong>
-          <small>파주 운정 산내마을 · 영어·수학</small>
+          <strong>사관에듀학원 공식 홈페이지</strong>
         </span>
       </a>
       <nav class="nav" aria-label="주요 메뉴">
