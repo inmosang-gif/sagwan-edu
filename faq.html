@@ -137,11 +137,8 @@
     .header-inner { display: flex; align-items: center; gap: 24px; min-height: 68px; }
     .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; text-decoration: none; margin-right: auto; }
     .brand-mark {
-      display: grid; place-items: center; width: 40px; height: 40px; flex: none;
-      border-radius: 12px; background: var(--green); color: #fff;
-      font-family: var(--display); font-weight: 500; font-size: 1rem; letter-spacing: -0.01em;
-      -webkit-text-stroke: .3px currentColor; paint-order: stroke fill;
-      box-shadow: 0 6px 16px -8px rgba(30, 58, 40, .55);
+      display: block; width: 40px; height: 40px; flex: none;
+      border-radius: 50%; object-fit: contain;
     }
     .brand-text strong {
       display: block; font-family: var(--display); font-weight: 500; -webkit-text-stroke: .3px currentColor;
@@ -325,7 +322,7 @@
       .header-inner { min-height: 54px; gap: 8px; }
       .brand { gap: 8px; }
       .brand-text small { display: none; }
-      .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: .84rem; }
+      .brand-mark { width: 30px; height: 30px; }
       .brand-text strong { font-size: 1.08rem; }
       .btn { padding: 11px 18px; font-size: .84rem; }
       .btn-small { padding: 7px 12px; font-size: .82rem; }
@@ -371,7 +368,7 @@
     }
     @media (max-width: 380px) {
       .brand { gap: 7px; }
-      .brand-mark { width: 28px; height: 28px; border-radius: 8px; font-size: .8rem; }
+      .brand-mark { width: 28px; height: 28px; }
       .brand-text strong { font-size: 1.06rem; }
       .header-cta { padding: 6px 10px; font-size: .82rem; }
       .cta-full { display: none; }
@@ -654,7 +651,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./" aria-label="사관에듀학원 홈으로">
-        <span class="brand-mark" aria-hidden="true">사관</span>
+        <img class="brand-mark" src="favicon-96x96.png?v=20261225c" width="40" height="40" alt="사관에듀학원" decoding="async">
         <span class="brand-text">
           <strong>사관에듀학원</strong>
           <small>파주 운정 산내마을 · 영어·수학</small>
