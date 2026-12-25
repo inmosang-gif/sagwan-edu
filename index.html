@@ -557,7 +557,7 @@
       .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: .84rem; }
       .brand-text strong { font-size: 1.08rem; }
       .section { padding: 72px 0; }
-      .section--interior { padding-bottom: 0; }
+      .section--interior { padding-bottom: 24px; }
       .section-head { margin-bottom: 26px; }
       .hero { min-height: 0; padding: 40px 0 52px; background-size: 100% 100%, auto 110%; background-position: center, center bottom; }
       .hero-kicker { font-size: .84rem; letter-spacing: 0.05em; }
@@ -639,6 +639,12 @@
       .gallery-caption { gap: 9px; margin-top: 11px; font-size: .9rem; line-height: 1.76; }
       .gallery-caption .num { font-size: .84rem; }
       .gallery-caption strong { font-size: 1.08rem; line-height: 1.4; }
+      /* #interior(학원 내부 공간)만 모바일 2×2 — 좁은 폭에서도 캡션이 깨지지 않게 촘촘히 */
+      #interior .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+      #interior .gallery-photo { border-radius: 11px; }
+      #interior .gallery-caption { gap: 5px; margin-top: 7px; font-size: 12px; line-height: 1.5; }
+      #interior .gallery-caption .num { font-size: 10.5px; letter-spacing: 0.02em; }
+      #interior .gallery-caption strong { margin-bottom: 0; font-size: 13px; line-height: 1.35; -webkit-text-stroke: .25px currentColor; }
       .tuition-card { padding: 6px 12px 4px; border-radius: 16px; }
       table.tuition caption { padding-top: 15px; font-size: .84rem; }
       table.tuition th, table.tuition td { padding: 11px 5px; font-size: .84rem; }
