@@ -222,10 +222,10 @@
       box-shadow: var(--shadow);
     }
     .hero-card-ribbon {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%); white-space: nowrap;
       background: var(--green); color: #fff;
-      font-size: .84rem; font-weight: 700; letter-spacing: 0.02em;
-      padding: 5px 14px; border-radius: 999px;
+      font-size: 1.08rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1.3;
+      padding: 8px 20px; border-radius: 999px;
       box-shadow: 0 6px 14px -8px rgba(24, 48, 32, .5);
     }
     .hero-card-title {
@@ -256,6 +256,8 @@
     .section { padding: 112px 0; }
     .section--mist { background: var(--mist); }
     .section--interior { padding-top: 64px; padding-bottom: 0; }
+    .section--interior .section-head { margin-bottom: 32px; }
+    .section--interior h2 { font-size: clamp(24px, 2.05vw, 26px); line-height: 1.38; }
     .section-head { max-width: 780px; margin: 0 auto 44px; text-align: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 7px; margin: 0 0 16px;
@@ -558,6 +560,8 @@
       .brand-text strong { font-size: 1.08rem; }
       .section { padding: 72px 0; }
       .section--interior { padding-top: 36px; padding-bottom: 0; }
+      .section--interior .section-head { margin-bottom: 20px; }
+      .section--interior h2 { font-size: clamp(20px, 5.38vw, 21px); line-height: 1.4; }
       .section-head { margin-bottom: 26px; }
       .hero { min-height: 0; padding: 40px 0 52px; background-size: 100% 100%, auto 110%; background-position: center, center bottom; }
       .hero-kicker { font-size: .84rem; letter-spacing: 0.05em; }
@@ -568,7 +572,7 @@
       .hero-actions .btn { flex: 1 1 100%; }
       .quick { padding: 52px 0 72px; }
       .hero-card { padding: 34px 18px 14px; border-radius: 16px; }
-      .hero-card-ribbon { top: -11px; padding: 4px 11px; font-size: .84rem; }
+      .hero-card-ribbon { top: -13px; padding: 7px 16px; font-size: 1rem; }
       .hero-card-title { margin: 4px 0 10px; font-size: 1.08rem; line-height: 1.4; }
       .facts > div { column-gap: 12px; padding: 10px 0; font-size: .9rem; line-height: 1.76; }
       .facts dt { font-size: .84rem; }
@@ -870,8 +874,12 @@
     </section>
 
     <!-- ===================== 학원 내부 공간 ===================== -->
-    <section class="section section--mist section--interior" id="interior" aria-label="학원 내부 공간">
+    <section class="section section--mist section--interior" id="interior" aria-labelledby="interior-title">
       <div class="wrap">
+        <div class="section-head">
+          <h2 id="interior-title"><span class="hl-butter">학원 내부 공간</span></h2>
+        </div>
+
         <div class="gallery-grid">
           <figure class="gallery-item">
             <div class="gallery-photo">
