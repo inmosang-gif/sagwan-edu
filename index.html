@@ -255,6 +255,7 @@
     /* ---------- Sections ---------- */
     .section { padding: 112px 0; }
     .section--mist { background: var(--mist); }
+    .section--interior { padding-top: 0; }
     .section-head { max-width: 780px; margin: 0 auto 44px; text-align: center; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 7px; margin: 0 0 16px;
@@ -430,6 +431,9 @@
     .gallery-caption { display: flex; gap: 11px; align-items: baseline; margin-top: 14px; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
     .gallery-caption .num { flex: none; font-family: var(--sans); font-weight: 700; font-size: .84rem; letter-spacing: 0.04em; color: var(--green); }
     .gallery-caption strong { display: block; margin-bottom: 2px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.005em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
+    .gallery-photo img.gallery-crop-bottom { object-position: center bottom; }
+    .gallery-photo img.gallery-crop-tall { object-position: center 55%; }
+    .gallery-credit { margin: 26px 0 0; text-align: right; font-size: .84rem; line-height: 1.6; letter-spacing: .01em; color: var(--muted); opacity: .78; }
 
     /* ---------- Tuition ---------- */
     .tuition-card {
@@ -553,6 +557,7 @@
       .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: .84rem; }
       .brand-text strong { font-size: 1.08rem; }
       .section { padding: 72px 0; }
+      .section--interior { padding-top: 0; }
       .section-head { margin-bottom: 26px; }
       .hero { min-height: 0; padding: 40px 0 52px; background-size: 100% 100%, auto 110%; background-position: center, center bottom; }
       .hero-kicker { font-size: .84rem; letter-spacing: 0.05em; }
@@ -1137,6 +1142,58 @@
             </figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2-B. 학원 내부 공간 (예안실내건축 시공) ===================== -->
+    <section class="section section--mist section--interior" id="interior" aria-labelledby="interior-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="interior-title"><span class="hl-butter">학원 내부 공간</span></h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="gallery-photo">
+              <img class="gallery-crop-bottom" src="images/interior-lobby-study.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 로비 · 카페형 자습실 — 블랙 프레임 유리벽과 천장 라인 조명">
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="num">01</span>
+              <span><strong><span class="hl-butter">로비 · 카페형 자습실</span></strong></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="gallery-photo">
+              <img class="gallery-crop-bottom" src="images/interior-math-room.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 수학실 — 개인 책상 칸막이와 중앙 테이블, 사각 라인 조명">
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="num">02</span>
+              <span><strong><span class="hl-butter">수학실</span></strong></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="gallery-photo">
+              <img class="gallery-crop-bottom" src="images/interior-english-front.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어실 — 천장 프로젝터와 책상이 놓인 강의실">
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="num">03</span>
+              <span><strong><span class="hl-butter">영어실</span></strong></span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <div class="gallery-photo">
+              <img class="gallery-crop-tall" src="images/interior-english-back.jpg" width="1100" height="1467" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어실 전경 — 화이트보드와 책상 줄, 사각 라인 조명">
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="num">04</span>
+              <span><strong><span class="hl-butter">영어실 (전경)</span></strong></span>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="gallery-credit">시공: 예안실내건축</p>
       </div>
     </section>
 
