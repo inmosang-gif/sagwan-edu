@@ -321,6 +321,22 @@
     }
     .quote-sub { position: relative; margin: 14px 0 0; font-size: 1.03rem; font-style: italic; line-height: 1.76; color: #5b6660; }
 
+    /* ---------- 실제 학부모 후기 인용 (운정맘 카페) ---------- */
+    .review-quote {
+      max-width: 820px; margin: 64px auto 0; padding: 4px 0 4px 30px;
+      border-left: 3px solid var(--green);
+    }
+    .review-quote blockquote { margin: 0; }
+    .review-quote blockquote p {
+      margin: 0; font-family: var(--sans); font-weight: 500;
+      font-size: 1.28rem; line-height: 1.7; letter-spacing: -0.01em; color: var(--green-deep);
+    }
+    .review-quote blockquote p + p { margin-top: 14px; }
+    .review-quote figcaption {
+      margin-top: 20px; font-size: .86rem; font-weight: 500; line-height: 1.6; letter-spacing: .01em;
+      color: var(--muted); font-variant-numeric: tabular-nums;
+    }
+
     /* ---------- Class close-up ---------- */
     .class-closeup {
       display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center;
@@ -610,6 +626,10 @@
       .quote-band::before { margin-bottom: 13px; }
       .quote { font-size: 1.08rem; line-height: 1.76; }
       .quote-sub { margin-top: 10px; font-size: .9rem; line-height: 1.76; }
+      .review-quote { margin-top: 36px; padding: 2px 0 2px 16px; border-left-width: 2.5px; }
+      .review-quote blockquote p { font-size: 1.08rem; line-height: 1.7; }
+      .review-quote blockquote p + p { margin-top: 10px; }
+      .review-quote figcaption { margin-top: 14px; font-size: .84rem; line-height: 1.6; }
       .principles { margin-top: 34px; gap: 24px; }
       .principles h3 { font-size: 1.08rem; line-height: 1.4; }
       .principles p { font-size: .9rem; line-height: 1.76; }
@@ -1116,6 +1136,14 @@
             <p>진도만 빼는 선행이 아니라 개념 원리부터 유형·심화까지 함께 잡는 맞춤형 수학 수업을 합니다. 눈높이 진단과 오답 분석으로 약한 부분을 꼼꼼하게 채워 주며, 반별 정원 8명으로 운영해 무료 1:1 학습진단 후 아이에게 맞는 시간표와 교재를 정합니다.</p>
           </article>
         </div>
+
+        <figure class="review-quote" id="review" aria-label="운정맘 카페 실제 학부모 후기">
+          <blockquote>
+            <p>“상업자 마인드가 아니라 교육자 마인드가 가득한 원장쌤들이시더라구요.”</p>
+            <p>“괜한 불안을 자극하지도 않으시고 아이 수준을 정확하고 솔직하게 얘기해주시더라구요.”</p>
+          </blockquote>
+          <figcaption>운정맘 카페 실제 학부모 후기 중 · 2025.08.19 <span class="nb">(조회 4,510 · 좋아요 40 · 댓글 503)</span></figcaption>
+        </figure>
       </div>
     </section>
 
