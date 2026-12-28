@@ -357,11 +357,12 @@
     .class-closeup figcaption p { margin: 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
 
     /* ---------- Principles ---------- */
-    .principles { display: grid; grid-template-columns: .82fr 1.18fr; gap: 44px; align-items: start; margin-top: 60px; }
+    .principles { display: block; margin-top: 60px; }
+    .principles > div { margin-bottom: 24px; }
     .principles h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; letter-spacing: -0.01em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .principles p { margin: 0; color: var(--body); font-size: 1.03rem; line-height: 1.76; }
     .principles .eyebrow { margin-bottom: 12px; }
-    .principle-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: pr; }
+    .principle-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 16px; counter-reset: pr; }
     .principle-list li {
       counter-increment: pr; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start;
       background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 22px;
@@ -650,7 +651,7 @@
       .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .class-closeup { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-      .principles { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .principle-list { grid-template-columns: minmax(0, 1fr); }
       .roadmap { grid-template-columns: minmax(0, 1fr); }
       .timetable-wrap { grid-template-columns: minmax(0, 1fr); }
     }
