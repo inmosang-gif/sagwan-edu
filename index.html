@@ -601,6 +601,14 @@
     .diag-note { margin: 26px auto 0; max-width: 820px; text-align: center; font-size: 1.03rem; line-height: 1.76; color: var(--body); text-wrap: balance; }
     .diag-cta { display: flex; justify-content: center; margin-top: 18px; }
     .diag-cta .btn { padding: 11px 22px; font-size: .9rem; }
+    /* 무료 1:1 학습진단 진행 순서 (4단계) */
+    .diag-flow { margin: 26px auto 0; max-width: 1040px; background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 22px 24px 24px; box-shadow: var(--shadow); }
+    .diag-flow-title { margin: 0 0 14px; text-align: center; font-family: var(--sans); font-weight: 700; font-size: 1rem; line-height: 1.5; letter-spacing: -0.005em; color: var(--green-dark); }
+    .diag-flow-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .diag-flow-list li { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; border-radius: 12px; background: var(--mist); text-align: left; }
+    .diag-flow-num { flex: none; display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border-radius: 7px; background: var(--green); color: #fff; font-family: var(--sans); font-weight: 700; font-size: .78rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .diag-flow-text { display: block; font-size: .92rem; font-weight: 600; line-height: 1.55; color: var(--heading); letter-spacing: -0.005em; }
+    .diag-flow-sub { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; line-height: 1.5; color: var(--muted); }
     /* 진단지 실물 미리보기 — 문제지 · 결과지 2장 나란히 */
     .diag-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; padding-top: 20px; }
     .diag-thumb { display: flex; flex-direction: column; gap: 8px; text-decoration: none; border-radius: 12px; }
@@ -650,6 +658,7 @@
       .nav { display: none; }
       .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .diag-flow-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .class-closeup { grid-template-columns: minmax(0, 1fr); gap: 20px; }
       .principle-list { grid-template-columns: minmax(0, 1fr); }
       .roadmap { grid-template-columns: minmax(0, 1fr); }
@@ -800,6 +809,12 @@
       .diag-note { margin-top: 18px; font-size: .9rem; line-height: 1.76; }
       .diag-cta { margin-top: 14px; }
       .diag-cta .btn { width: 100%; padding: 11px 18px; font-size: .86rem; }
+      .diag-flow { margin-top: 18px; padding: 16px 14px 16px; border-radius: 16px; }
+      .diag-flow-title { margin-bottom: 10px; font-size: .9rem; }
+      .diag-flow-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .diag-flow-list li { padding: 11px 12px; }
+      .diag-flow-text { font-size: .9rem; }
+      .diag-flow-sub { font-size: .82rem; }
       .diag-previews { margin-top: 0; padding-top: 14px; gap: 8px; }
       .diag-thumb { gap: 6px; }
       .diag-thumb-frame { border-radius: 10px; }
@@ -974,7 +989,7 @@
             "name": "등록 전 레벨 테스트는 어떻게 진행하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "자체 제작한 영어·수학 레벨 테스트지로 현재 수준과 빈 단원을 먼저 확인합니다. 영어는 초3~고1, 수학은 초2~고1 대상으로 초등 통합(20)·중고등 통합(20)·학년별 세부(20) 테스트지를 갖춰, 테스트 결과지(PART별 막대 · 학년 태그 · 선생님 총평)를 바탕으로 맞춤 교재와 반을 배정합니다."
+              "text": "등록 전 진단은 정해진 한 가지만 보는 방식이 아닙니다. 학생 상황에 맞춰 1:1 심층 면담, 구술 확인, 자체 제작 영어 수학 레벨 테스트 등을 골라 진행합니다. 영어(초3~고1)는 초등 통합, 중고등 통합, 학년별 세부 테스트가 각 20문장, 수학(초2~고1)은 각 20문항으로 갖춰져 있으며, 결과지(PART별 막대, 학년 태그, 선생님 총평)와 상담 내용을 바탕으로 아이에게 맞는 교재와 반을 배정합니다."
             }
           },
           {
@@ -1134,6 +1149,16 @@
         </div>
 
         <p class="diag-note">테스트 결과(PART별 막대, 학년 태그, 선생님 총평)를 바탕으로 사관에듀학원 영어/수학 교재 로드맵에 따라 반과 교재를 정합니다.</p>
+
+        <div class="diag-flow">
+          <h4 class="diag-flow-title" id="diag-flow-title">무료 1:1 학습진단 진행 순서</h4>
+          <ol class="diag-flow-list">
+            <li><span class="diag-flow-num" aria-hidden="true">1</span><span class="diag-flow-text">무료 1:1 학습진단 폼 신청</span></li>
+            <li><span class="diag-flow-num" aria-hidden="true">2</span><span class="diag-flow-text">시간 조율 후 방문 상담 진행</span></li>
+            <li><span class="diag-flow-num" aria-hidden="true">3</span><span class="diag-flow-text">학생 상황에 맞는 맞춤 진단<span class="diag-flow-sub">1:1 심층 면담, 구술 확인, 레벨 테스트 등</span></span></li>
+            <li><span class="diag-flow-num" aria-hidden="true">4</span><span class="diag-flow-text">학생 수준과 성향에 맞는 진도/반 배정</span></li>
+          </ol>
+        </div>
       </section>
     </div>
 
@@ -1193,7 +1218,7 @@
             <div><dt>대상</dt><dd>초3~중3(고1)</dd></div>
             <div><dt>과목</dt><dd>영어(강의식 수업), 수학(1:1 개별 지도)</dd></div>
             <div><dt>위치</dt><dd>경기도 파주시 교하로159번길 7, 트윈프라자2 503호</dd></div>
-            <div><dt>운영시간</dt><dd>월~금, 11:00~22:00</dd></div>
+            <div><dt>운영시간</dt><dd>월~금, 11:00~22:00 (토/일 휴무)</dd></div>
           </dl>
         </aside>
         <div class="trust-grid">
@@ -1682,7 +1707,7 @@
 
           <article class="faq-item">
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q</span><span><span class="hl-butter">등록 전 레벨 테스트는 어떻게 진행하나요?</span></span></h3>
-            <p class="faq-a">자체 제작한 영어·수학 레벨 테스트지로 현재 수준과 빈 단원을 먼저 확인합니다. 영어는 초3~고1, 수학은 초2~고1 대상으로 초등 통합(20)·중고등 통합(20)·학년별 세부(20) 테스트지를 갖춰, 테스트 결과지(PART별 막대 · 학년 태그 · 선생님 총평)를 바탕으로 맞춤 교재와 반을 배정합니다.</p>
+            <p class="faq-a">등록 전 진단은 정해진 한 가지만 보는 방식이 아닙니다. 학생 상황에 맞춰 1:1 심층 면담, 구술 확인, 자체 제작 영어 수학 레벨 테스트 등을 골라 진행합니다. 영어(초3~고1)는 초등 통합, 중고등 통합, 학년별 세부 테스트가 각 20문장, 수학(초2~고1)은 각 20문항으로 갖춰져 있으며, 결과지(PART별 막대, 학년 태그, 선생님 총평)와 상담 내용을 바탕으로 아이에게 맞는 교재와 반을 배정합니다.</p>
           </article>
 
           <article class="faq-item">
@@ -1802,6 +1827,26 @@
       dlg.querySelector('.diag-lightbox-close').addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
       dlg.addEventListener('close', function () { if (last) last.focus(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var FORM_HREF = 'docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform';
+      function formLabel(a) {
+        if (a.closest('header')) return 'header_cta';
+        var s = a.closest('section, .cta-card');
+        return (s && s.id) ? s.id : 'page_cta';
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="' + FORM_HREF + '"]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        gtag('event', 'generate_lead', {
+          send_to: 'G-QRQX4YQVM5',
+          event_category: 'form',
+          event_label: formLabel(a),
+          link_url: a.href
+        });
+      }, true);
     })();
   </script>
 </body>
