@@ -465,10 +465,10 @@
     .gallery-caption strong { display: block; margin-bottom: 2px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.005em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .gallery-photo img.gallery-crop-bottom { object-position: center bottom; }
     .gallery-photo img.gallery-crop-tall { object-position: center 55%; }
-    /* 2027-01-02: 한 번호에 사진 2장(01~04) / 1장(05~07) — 2장 카드는 전 폭 2열(간격 12px), 1장 카드 3장은 한 줄 3열 */
+    /* 2027-01-02: 한 번호에 사진 2장(01~04) / 1장(05~06) — 2장 카드는 전 폭 2열(간격 12px, 모바일은 1열 세로), 1장 카드 2장은 한 줄 2열 */
     .gallery-item--pair { grid-column: 1 / -1; }
     .gallery-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .gallery-trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+    .gallery-trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
     .gallery-credit { margin: 26px 0 0; text-align: right; font-size: .84rem; line-height: 1.6; letter-spacing: .01em; color: var(--muted); opacity: .78; }
 
     /* ---------- Tuition ---------- */
@@ -739,7 +739,7 @@
       .feature-grid, .teacher-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
       .feature-grid, .teacher-grid { gap: 16px; margin-top: 16px; }
       .gallery-grid { gap: 28px; }
-      .gallery-pair { gap: 8px; }
+      .gallery-pair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .gallery-trio { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .feature-card, .teacher-card { padding: 24px 20px 24px; border-radius: 16px; }
       .icon-badge { width: 36px; height: 36px; border-radius: 12px; margin: 0; }
@@ -1432,7 +1432,7 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">01</span>
-              <span><strong><span class="hl-butter">영어 강의실</span></strong>왼쪽은 창가 블라인드와 책장이 보이는 후면, 오른쪽은 화이트보드와 천장 프로젝터가 있는 전면입니다. 책상이 줄지어 놓여 강의식 영어 수업이 이곳에서 진행됩니다.</span>
+              <span><strong><span class="hl-butter">영어 강의실</span></strong>첫 사진은 창가 블라인드와 책장이 보이는 후면, 두 번째 사진은 화이트보드와 천장 프로젝터가 있는 전면입니다. 책상이 줄지어 놓여 강의식 영어 수업이 이곳에서 진행됩니다.</span>
             </figcaption>
           </figure>
 
@@ -1447,7 +1447,7 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">02</span>
-              <span><strong><span class="hl-butter">수학 강의실</span></strong>왼쪽은 프린터와 창가 자리, 개인 책상 칸막이와 천장 사각 조명까지 방 전체를 넓게 담은 사진, 오른쪽은 중앙 테이블을 정면에서 담은 사진입니다. 20년 경력 수학 원장이 직접 지도하는 개별 수업 공간입니다.</span>
+              <span><strong><span class="hl-butter">수학 강의실</span></strong>첫 사진은 프린터와 창가 자리, 개인 책상 칸막이와 천장 사각 조명까지 방 전체를 넓게 담은 사진, 두 번째 사진은 중앙 테이블을 정면에서 담은 사진입니다. 20년 경력 수학 원장이 직접 지도하는 개별 수업 공간입니다.</span>
             </figcaption>
           </figure>
 
@@ -1462,7 +1462,7 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">03</span>
-              <span><strong><span class="hl-butter">카페형 자습실</span></strong>왼쪽은 유리문 밖에서 본 자습실, 오른쪽은 플라워 인테리어로 꾸민 내부 좌석입니다. 유리문으로 분리된 조용한 공간, 개인 좌석마다 칸막이를 갖춰 복습과 질문을 그날 안에 마무리합니다.</span>
+              <span><strong><span class="hl-butter">카페형 자습실</span></strong>첫 사진은 유리문 밖에서 본 자습실, 두 번째 사진은 플라워 인테리어로 꾸민 내부 좌석입니다. 유리문으로 분리된 조용한 공간, 개인 좌석마다 칸막이를 갖춰 복습과 질문을 그날 안에 마무리합니다.</span>
             </figcaption>
           </figure>
 
@@ -1477,7 +1477,7 @@
             </div>
             <figcaption class="gallery-caption">
               <span class="num">04</span>
-              <span><strong><span class="hl-butter">로비</span></strong>왼쪽은 블랙 프레임 유리벽 너머로 카페형 자습실이 보이는 로비 전경, 오른쪽은 사관EDU학원 사인이 걸린 원목 상담 테이블 공간입니다. 무료 학습진단 상담이 이곳에서 시작됩니다.</span>
+              <span><strong><span class="hl-butter">로비</span></strong>첫 사진은 블랙 프레임 유리벽 너머로 카페형 자습실이 보이는 로비 전경, 두 번째 사진은 사관EDU학원 사인이 걸린 원목 상담 테이블 공간입니다. 무료 학습진단 상담이 이곳에서 시작됩니다.</span>
             </figcaption>
           </figure>
 
@@ -1494,20 +1494,10 @@
 
             <figure class="gallery-item">
               <div class="gallery-photo">
-                <img src="images/gallery-christmas-garland.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 입구의 크리스마스 가랜드 — 유리문 위로 드리운 솔가지 장식과 조명">
-              </div>
-              <figcaption class="gallery-caption">
-                <span class="num">06</span>
-                <span><strong><span class="hl-butter">크리스마스 가랜드</span></strong>유리문 위로 드리운 크리스마스 가랜드와 은은한 조명, 겨울 분위기를 더한 학원 입구입니다.</span>
-              </figcaption>
-            </figure>
-
-            <figure class="gallery-item">
-              <div class="gallery-photo">
                 <img src="images/gallery-snack-table.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 코인 스낵바 — 공부하다 지칠 때 챙겨 먹는 간식 선반">
               </div>
               <figcaption class="gallery-caption">
-                <span class="num">07</span>
+                <span class="num">06</span>
                 <span><strong><span class="hl-butter">코인 스낵바</span></strong>공부하다 지칠 때 간식을 챙길 수 있는 코인 스낵바, 달콤한 간식이 아이들의 집중에 작은 기쁨을 더합니다.</span>
               </figcaption>
             </figure>
