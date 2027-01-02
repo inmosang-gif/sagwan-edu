@@ -240,8 +240,9 @@
       font-size: 1.5rem; color: var(--heading); letter-spacing: -0.005em; line-height: 1.4;
     }
     .facts { margin: 0; }
+    /* 2027-01-02: 라벨(dt)과 값(dd) 첫 줄 기준선을 맞춤 — 글자 크기가 달라도 수평 정렬 */
     .facts > div {
-      display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 20px;
+      display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 20px; align-items: baseline;
       padding: 12px 0; border-top: 1px solid var(--line-soft); font-size: 1.03rem; line-height: 1.76;
     }
     .facts > div:first-child { border-top: 0; }
@@ -250,14 +251,15 @@
     .facts dd a { color: var(--green); font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(47, 90, 56, .3); }
 
     .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    /* 2027-01-02: 아이콘을 글자 블록(한 줄~여러 줄) 세로 정가운데에 — 아이콘 상자 중심과 글자 중심 오차 0px */
     .trust-item {
-      display: flex; align-items: flex-start; gap: 8px;
+      display: flex; align-items: center; gap: 8px;
       padding: 16px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
       box-shadow: var(--shadow-soft);
       font-family: var(--sans); font-weight: 500;
       font-size: 1.03rem; line-height: 1.76; letter-spacing: -0.01em; color: var(--heading);
     }
-    .trust-item svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--green); }
+    .trust-item svg { width: 20px; height: 20px; flex: none; margin: 0; color: var(--green); }
 
     /* ---------- Sections ---------- */
     .section { padding: 112px 0; }
@@ -850,6 +852,42 @@
       .header-cta { padding: 8px 12px; font-size: .82rem; }
       .cta-full { display: none; }
       .cta-short { display: inline; }
+    }
+    /* ---------- 2027-01-02: 글자 라벨 pill + 제목 한 줄 배치(진단 카드·원장 카드·로드맵) ---------- */
+    /* 진단 카드: [태그 pill] 제목 — 1열 모바일(720px 이하)과 800px 이상에서 한 줄. 721~799px 2열 좁은 폭은 제목 자리가 모자라 기존 위아래 배치 유지 */
+    @media (max-width: 720px), (min-width: 800px) {
+      .diag-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 12px; align-items: center; }
+      .diag-tag { align-self: center; }
+      .diag-card h4 { margin: 0; }
+      .diag-card p { grid-column: 1 / -1; margin: 12px 0 0; }
+      .diag-previews { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .diag-card p { margin-top: 10px; }
+    }
+    /* 원장 카드: [원장 pill] 제목 — 전 폭 한 행, 좁으면 제목만 두 줄로 자연스럽게 이어짐. 2열로 좁아지는 980px 이하에서는 제목 크기를 카드 제목 크기(1.25rem)로 보정 */
+    .teacher-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: start; }
+    .role-pill { align-self: center; }
+    .teacher-card h3 { margin: 0; }
+    .cred-list { grid-column: 1 / -1; margin: 12px 0 14px; }
+    .teacher-card p { grid-column: 1 / -1; }
+    @media (min-width: 721px) and (max-width: 980px) {
+      .teacher-card h3 { font-size: 1.25rem; }
+    }
+    /* 로드맵 학년 pill + 학년 제목: [초등부] 초3~초6 — 전 폭 한 줄. 고등부 카드는 학년 제목이 없어 pill만 그대로 */
+    .roadmap-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-content: start; }
+    .grade-tag { align-self: center; }
+    .roadmap-card > h3 { align-self: center; margin: 0; }
+    .roadmap-card > .grade-sub, .roadmap-card > .subject-block { grid-column: 1 / -1; }
+    .roadmap-card .grade-sub { margin: 12px 0 6px; }
+    .roadmap-card--featured .grade-sub { margin: 12px 0 14px; }
+    .roadmap-card--featured > .grade-tag { margin-bottom: 0; }
+    /* 로드맵 과목 라벨 + 과목 제목: [ENGLISH] 품사·문장성분 기초부터 — 1열(980px 이하)과 본문 폭이 1120px로 고정되는 1170px 이상에서만 한 줄. 981~1169px 3열 좁은 폭은 제목이 꺾여 기존 위아래 배치 유지 */
+    @media (max-width: 980px), (min-width: 1170px) {
+      .subject-block { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+      .subject-label { align-self: center; margin: 0; }
+      .subject-block h4 { margin: 0; }
+      .subject-block ul { grid-column: 1 / -1; margin-top: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
