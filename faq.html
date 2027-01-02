@@ -108,6 +108,8 @@
       text-rendering: optimizeLegibility;
     }
     .nb, .nowrap { white-space: nowrap; }
+    /* 2027-01-02: 모바일 정리용 — m-seg(모바일에서 항목별 한 줄) / m-br(모바일에서만 줄바꿈) / d-sep(데스크톱에서만 보이는 구분 기호) */
+    .m-br { display: none; }
     h1, h2, h3, .nap-title { word-break: keep-all; text-wrap: balance; }
     a { color: inherit; }
     img, svg { display: block; max-width: 100%; }
@@ -343,7 +345,7 @@
     }
     @media (max-width: 720px) {
       :root { --header-h: 48px; }
-      html { scroll-padding-top: 144px; } /* 2027-01-02: 헤더(48+1) + 2줄 카테고리 바(~85) + 여유 ~10 */
+      html { scroll-padding-top: 208px; } /* 2027-01-02: 헤더(48+1) + 3줄(2칸×3줄) 카테고리 바(~152) + 여유 ~8 */
       body { font-size: 14.4px; line-height: 1.76; }
       .wrap { width: calc(100% - 32px); }
       .header-inner { min-height: var(--header-h); height: var(--header-h); gap: 8px; }
@@ -365,10 +367,15 @@
       table.nap-table tr:first-child { border-top: 0; }
       table.nap-table th { font-size: .8rem; line-height: 1.5; padding-bottom: 4px; }
       table.nap-table td { font-size: .9rem; line-height: 1.66; padding-top: 0; }
-      /* 2027-01-02: 모바일 카테고리 바 — 가로 스크롤 대신 3칸 × 2줄 그리드로 01~06 한눈에 */
-      .cat-nav-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow-x: visible; padding: 8px 0; }
-      .cat-nav a { justify-content: center; min-width: 0; padding: 6px 4px; font-size: clamp(11px, 3vw, 12px); gap: 3px; letter-spacing: -0.02em; }
-      .cat-nav a span { font-size: .66rem; letter-spacing: 0.02em; }
+      /* 2027-01-02: 모바일 카테고리 바 — 2칸 × 3줄 그리드, 인스타 큰 글씨(1.35x)까지 버튼 밖으로 넘치지 않게 */
+      .cat-nav-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow-x: visible; padding: 8px 0; }
+      .cat-nav a { justify-content: center; min-width: 0; min-height: 40px; padding: 9px 6px; font-size: clamp(11.5px, 3.3vw, 13px); gap: 5px; letter-spacing: -0.02em; }
+      .cat-nav a span { font-size: .72rem; letter-spacing: 0.02em; }
+      /* 2027-01-02: 모바일에서는 구분 기호(·, /) 대신 항목을 줄로 분리 */
+      .d-sep { display: none; }
+      .m-seg { display: block; }
+      .m-br { display: inline; }
+      table.nap-table td a.nap-url { font-size: clamp(12px, 3.4vw, 13.5px); }
       .faq-main { padding: 36px 0 8px; }
       .faq-section + .faq-section { margin-top: 50px; }
       .sec-head { margin-bottom: 18px; }
@@ -400,12 +407,6 @@
     @media (max-width: 480px) {
       .brand-text strong { font-size: clamp(11px, 4vw, 15.5px); }
       .header-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
-    }
-    @media (max-width: 359px) {
-      /* 2027-01-02: 아주 좁은 폰(320~359px)에서도 3칸 2줄 버튼 글씨가 테두리 밖으로 넘치지 않게 */
-      .cat-nav-inner { column-gap: 4px; }
-      .cat-nav a { padding: 6px 2px; font-size: 10px; gap: 2px; letter-spacing: -0.03em; }
-      .cat-nav a span { font-size: .62rem; }
     }
     @media (max-width: 380px) {
       .brand { gap: 8px; }
@@ -753,14 +754,14 @@
           <table class="nap-table">
             <tbody>
 <tr><th scope="row">학원명</th><td>사관에듀학원</td></tr>
-<tr><th scope="row">위치</th><td>경기도 파주시 교하로159번길 7, 트윈프라자2 503호 (목동동, KFC 옆 / 운정신도시 산내마을)</td></tr>
-<tr><th scope="row">대상</th><td>초3~중3(고1) · 고1 영어(강의식) 운정중앙고 반 / 수학(1:1 개별 지도) 학교 구분 없이 수강 가능</td></tr>
-<tr><th scope="row">과목</th><td>영어(강의식 수업), 수학(1:1 개별 지도)</td></tr>
-<tr><th scope="row">운영·상담시간</th><td>월~금, 11:00~22:00 (토/일 휴무, 공휴일·방학 제외)</td></tr>
+<tr><th scope="row">위치</th><td><span class="m-seg nb">경기도 파주시 교하로159번길 7,</span> <span class="m-seg nb">트윈프라자2 503호</span> <span class="d-sep">(</span><span class="m-seg nb">목동동, KFC 옆</span><span class="d-sep"> / </span><span class="m-seg nb">운정신도시 산내마을</span><span class="d-sep">)</span></td></tr>
+<tr><th scope="row">대상</th><td><span class="m-seg nb">초3~중3(고1)</span><span class="d-sep"> · </span><span class="m-seg nb">고1 영어(강의식) 운정중앙고 반</span><span class="d-sep"> / </span><span class="nb">수학(1:1 개별 지도)</span> <span class="nb">학교 구분 없이 수강 가능</span></td></tr>
+<tr><th scope="row">과목</th><td><span class="nb">영어(강의식 수업),</span> <span class="nb">수학(1:1 개별 지도)</span></td></tr>
+<tr><th scope="row"><span class="nb">운영·상담시간</span></th><td><span class="nb">월~금, 11:00~22:00</span> <span class="nb">(토/일 휴무, 공휴일·방학 제외)</span></td></tr>
 <tr><th scope="row">전화</th><td><a href="tel:01097990614">010-9799-0614</a></td></tr>
-<tr><th scope="row">인증·등록</th><td><span class="nowrap">파주시교육지원청 학원 등록번호 제2144호</span> · <span class="nowrap">학원 지정번호 3000075037</span> · <span class="nowrap">최우수 모범학원 인증</span></td></tr>
-<tr><th scope="row">공식 홈페이지</th><td><a href="./">https://inmosang-gif.github.io/sagwan-edu/</a></td></tr>
-<tr><th scope="row">무료 학습진단</th><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 학습진단 신청서(구글 폼)</a></td></tr>
+<tr><th scope="row"><span class="nb">인증·등록</span></th><td><span class="m-seg nb">파주시교육지원청</span> <span class="m-seg nb">학원 등록번호 제2144호</span><span class="d-sep"> · </span><span class="m-seg nb">학원 지정번호 3000075037</span><span class="d-sep"> · </span><span class="m-seg nb">최우수 모범학원 인증</span></td></tr>
+<tr><th scope="row">공식 홈페이지</th><td><a class="nap-url" href="./"><span class="nb">https://inmosang-gif.github.io/</span><wbr><span class="nb">sagwan-edu/</span></a></td></tr>
+<tr><th scope="row">무료 학습진단</th><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer"><span class="nb">무료 학습진단 신청서(구글 폼)</span></a></td></tr>
             </tbody>
           </table>
         </div>
@@ -770,12 +771,12 @@
     <!-- ===================== 카테고리 바로가기 ===================== -->
     <nav class="cat-nav" aria-label="FAQ 카테고리 바로가기">
       <div class="wrap cat-nav-inner">
-        <a href="#basics"><span>01</span>기본·위치·상담</a>
-        <a href="#schools"><span>02</span>학교별·지역별</a>
+        <a href="#basics"><span>01</span>기본/위치/상담</a>
+        <a href="#schools"><span>02</span>학교별/지역별</a>
         <a href="#english"><span>03</span>영어 커리큘럼</a>
         <a href="#math"><span>04</span>수학 1:1</a>
         <a href="#concerns"><span>05</span>학습 고민 BEST</a>
-        <a href="#tuition"><span>06</span>교습비·인증·시기</a>
+        <a href="#tuition"><span>06</span>교습비/인증/시기</a>
       </div>
     </nav>
 
@@ -786,8 +787,8 @@
       <section class="faq-section" id="basics" aria-labelledby="basics-title">
         <header class="sec-head">
           <p class="eyebrow">01 / 06</p>
-          <h2 id="basics-title"><span class="hl-butter">기본·위치·시설·상담</span></h2>
-          <p class="sec-lead">주소·찾아오는 길, 대상 학년·운영 시간, 자습실·코인 스낵바, 무료 학습진단과 등록 전 레벨 테스트 절차까지 정리했습니다.</p>
+          <h2 id="basics-title"><span class="hl-butter"><span class="nb">기본·위치·시설·상담</span></span></h2>
+          <p class="sec-lead"><span class="nb">주소·찾아오는</span> 길, 대상 <span class="nb">학년·운영</span> 시간, <span class="nb">자습실·코인</span> 스낵바, 무료 학습진단과 등록 전 레벨 테스트 절차까지 정리했습니다.</p>
         </header>
         <div class="faq-list">
         <details class="faq-item" id="q-a1">
@@ -795,7 +796,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q1</span><span class="faq-q-text">사관에듀학원은 어디에 있나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>사관에듀학원은 경기도 파주시 교하로159번길 7, 트윈프라자2 503호에 있습니다. 운정신도시 산내마을이자 산내초·산내중이 가까운 목동동에 있으며, KFC 옆에 있습니다.</p>
+<p>사관에듀학원은 경기도 파주시 교하로159번길 7, 트윈프라자2 503호에 있습니다. 운정신도시 산내마을이자 <span class="nb">산내초·산내중이</span> 가까운 목동동에 있으며, KFC 옆에 있습니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-a3">
@@ -803,7 +804,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q2</span><span class="faq-q-text">어떤 학년을 대상으로 무슨 과목을 가르치나요? 운영 시간은 언제인가요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>대상은 초3~중3(고1)입니다. 고1은 영어(강의식) 운정중앙고 반으로 운영하며, 수학(1:1 개별 지도)은 학교 구분 없이 수강 가능합니다. 영어는 강의식 수업으로 문법·어휘·독해·서술형을, 수학은 1:1 개별 지도로 아이의 수준과 진도에 맞춰 가르칩니다. 운영·상담 시간은 월~금, 11:00~22:00이고 토/일은 휴무입니다. 공휴일과 방학 기간에는 제외됩니다.</p>
+<p>대상은 초3~중3(고1)입니다. 고1은 영어(강의식) 운정중앙고 반으로 운영하며, 수학(1:1 개별 지도)은 학교 구분 없이 수강 가능합니다. 영어는 강의식 수업으로 <span class="nb">문법·어휘·독해·서술형을,</span> 수학은 1:1 개별 지도로 아이의 수준과 진도에 맞춰 가르칩니다. <span class="nb">운영·상담</span> 시간은 월~금, 11:00~22:00이고 토/일은 휴무입니다. 공휴일과 방학 기간에는 제외됩니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-a4">
@@ -837,24 +838,24 @@
       <section class="faq-section" id="schools" aria-labelledby="schools-title">
         <header class="sec-head">
           <p class="eyebrow">02 / 06</p>
-          <h2 id="schools-title"><span class="hl-butter">학교별·지역별 안내</span></h2>
-          <p class="sec-lead">핵심 학교권인 산내마을·산내초·산내중을 중심으로, 인근 10개 학교(산내초·산들초·청암초·가온초·한빛초·산내중·해솔중·한빛중·운정중앙고·한빛고) 학생의 수업을 안내합니다.</p>
+          <h2 id="schools-title"><span class="hl-butter"><span class="nb">학교별·지역별</span> 안내</span></h2>
+          <p class="sec-lead">핵심 학교권인 <span class="nb">산내마을·산내초·산내중을</span> 중심으로, 인근 10개 <span class="nb">학교(산내초·산들초·청암초·가온초</span><span class="d-sep">·</span><br class="m-br"><span class="nb">한빛초·산내중·해솔중·한빛중</span><span class="d-sep">·</span><br class="m-br"><span class="nb">운정중앙고·한빛고)</span> 학생의 수업을 안내합니다.</p>
         </header>
         <div class="faq-list">
         <details class="faq-item" id="q-s1">
           <summary class="faq-sum">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q6</span><span class="faq-q-text">산내초·산내중 등 어떤 학교 학생들이 다니나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q6</span><span class="faq-q-text"><span class="nb">산내초·산내중</span> 등 어떤 학교 학생들이 다니나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>사관에듀학원은 산내마을에 있어 가장 가까운 산내초등학교·산내중학교를 중심으로, 산들초·청암초·가온초·한빛초·해솔중·한빛중·운정중앙고·한빛고 학생들도 학년과 수준에 맞춰 수업을 받을 수 있습니다. 학년에 따라 초등부(초3~초6), 중등부(중1~중3), 고등부(고1: 영어 운정중앙고 반 / 수학 전체 고등학교)로 나뉘어 지도합니다.</p>
+<p>사관에듀학원은 산내마을에 있어 가장 가까운 <span class="nb">산내초등학교·산내중학교를</span> 중심으로, <span class="nb">산들초·청암초·가온초·한빛초</span><span class="d-sep">·</span><br class="m-br"><span class="nb">해솔중·한빛중·운정중앙고</span><span class="d-sep">·</span><br class="m-br"><span class="nb">한빛고</span> 학생들도 학년과 수준에 맞춰 수업을 받을 수 있습니다. 학년에 따라 초등부(초3~초6), 중등부(중1~중3), 고등부(고1: 영어 운정중앙고 반 / 수학 전체 고등학교)로 나뉘어 지도합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-s2">
           <summary class="faq-sum">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q7</span><span class="faq-q-text">산내초 학생은 영어·수학을 어떻게 배우나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q7</span><span class="faq-q-text">산내초 학생은 <span class="nb">영어·수학을</span> 어떻게 배우나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>산내초 3학년은 바른 알파벳 쓰기와 필기 습관, 발음기호(IPA), 품사와 문장성분 기초부터 차근차근 다집니다. 고학년은 모든 학년이 같은 문법 용어로 문장 구조를 익히고, 수학은 개념 이해 → 연산·응용 → 개별 진도 순서로 아이의 속도에 맞춰 지도합니다. 초등 때 잡은 기초가 산내중 내신과 서술형으로 그대로 이어집니다.</p>
+<p>산내초 3학년은 바른 알파벳 쓰기와 필기 습관, 발음기호(IPA), 품사와 문장성분 기초부터 차근차근 다집니다. 고학년은 모든 학년이 같은 문법 용어로 문장 구조를 익히고, 수학은 개념 이해 → <span class="nb">연산·응용</span> → 개별 진도 순서로 아이의 속도에 맞춰 지도합니다. 초등 때 잡은 기초가 산내중 내신과 서술형으로 그대로 이어집니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-s3">
@@ -867,10 +868,10 @@
         </details>
         <details class="faq-item" id="q-s4">
           <summary class="faq-sum">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q9</span><span class="faq-q-text">산내초·산내중 외에 산들초·청암초·가온초·한빛초·해솔중·한빛중·운정중앙고·한빛고 학생도 다닐 수 있나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q9</span><span class="faq-q-text"><span class="nb">산내초·산내중</span> 외에 <span class="nb">산들초·청암초·가온초</span><span class="d-sep">·</span><br class="m-br"><span class="nb">한빛초·해솔중·한빛중</span><span class="d-sep">·</span><br class="m-br"><span class="nb">운정중앙고·한빛고</span> 학생도 다닐 수 있나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>네, 산들초·청암초·가온초·한빛초·해솔중·한빛중·운정중앙고·한빛고 학생들도 학년에 맞는 반에서 수업을 받을 수 있습니다. 고1은 영어(강의식) 운정중앙고 반으로 운영하며, 수학(1:1 개별 지도)은 학교 구분 없이 수강 가능합니다. 운정중앙고 1학년은 고등부 영어반에서 2단계 서술형 풀이와 모의고사 구문독해·문법 분석을 함께 준비합니다. 학년·수준에 맞는 반과 시간표는 무료 학습진단 후 상담으로 안내해 드립니다.</p>
+<p>네, <span class="nb">산들초·청암초·가온초·한빛초</span><span class="d-sep">·</span><br class="m-br"><span class="nb">해솔중·한빛중·운정중앙고</span><span class="d-sep">·</span><br class="m-br"><span class="nb">한빛고</span> 학생들도 학년에 맞는 반에서 수업을 받을 수 있습니다. 고1은 영어(강의식) 운정중앙고 반으로 운영하며, 수학(1:1 개별 지도)은 학교 구분 없이 수강 가능합니다. 운정중앙고 1학년은 고등부 영어반에서 2단계 서술형 풀이와 모의고사 <span class="nb">구문독해·문법</span> 분석을 함께 준비합니다. <span class="nb">학년·수준에</span> 맞는 반과 시간표는 무료 학습진단 후 상담으로 안내해 드립니다.</p>
           </div>
         </details>
         </div>
@@ -879,8 +880,8 @@
       <section class="faq-section" id="english" aria-labelledby="english-title">
         <header class="sec-head">
           <p class="eyebrow">03 / 06</p>
-          <h2 id="english-title"><span class="hl-butter">영어 커리큘럼·구문 분석</span></h2>
-          <p class="sec-lead">시각적 구문 분석 기호로 문장 구조를 먼저 읽고, 예비중 기초부터 문법·어휘·독해·서술형까지 하나의 흐름으로 연결합니다. 영어 레벨 테스트의 WORD BANK 운영 원리도 함께 안내합니다.</p>
+          <h2 id="english-title"><span class="hl-butter">영어 <span class="nb">커리큘럼·구문</span> 분석</span></h2>
+          <p class="sec-lead">시각적 구문 분석 기호로 문장 구조를 먼저 읽고, 예비중 기초부터 <span class="nb">문법·어휘·독해·서술형까지</span> 하나의 흐름으로 연결합니다. 영어 레벨 테스트의 WORD BANK 운영 원리도 함께 안내합니다.</p>
         </header>
         <div class="faq-list">
         <details class="faq-item" id="q-e1">
@@ -888,15 +889,15 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q10</span><span class="faq-q-text">사관에듀학원 영어 수업의 핵심 방식은 무엇인가요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>문장 성분·품사·생략·어원 기반 어휘를 학교 교육과정 용어에 맞춰 가르칩니다. 접속사는 △(세모), 전치사와 전치사구는 ○(동그라미)·괄호로 표시하는 시각적 구문 분석 기호로 긴 문장의 구조를 눈으로 먼저 파악하게 합니다. 육군사관학교 졸업·박사수료, 전(前) 사관학교 조교수 출신 영어 원장이 아르바이트나 조교 없이 직접 가르칩니다.</p>
+<p>문장 <span class="nb">성분·품사·생략·어원</span> 기반 어휘를 학교 교육과정 용어에 맞춰 가르칩니다. 접속사는 △(세모), 전치사와 전치사구는 <span class="nb">○(동그라미)·괄호로</span> 표시하는 시각적 구문 분석 기호로 긴 문장의 구조를 눈으로 먼저 파악하게 합니다. 육군사관학교 <span class="nb">졸업·박사수료,</span> 전(前) 사관학교 조교수 출신 영어 원장이 아르바이트나 조교 없이 직접 가르칩니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-e2">
           <summary class="faq-sum">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q11</span><span class="faq-q-text">문법·어휘가 독해와 서술형으로 어떻게 이어지나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q11</span><span class="faq-q-text"><span class="nb">문법·어휘가</span> 독해와 서술형으로 어떻게 이어지나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>문장 성분에 품사를 넣어 문법을 잡고, 문장성분과 수식어로 긴 문장을 읽는 구문독해로 이어 갑니다. 단어와 감으로 읽던 습관을 문장 성분·품사·구문 분석으로 바꾸면 해석이 정확해지고, 내신 서술형은 한글 문장을 영어와 같은 문장성분으로 분석한 뒤 영어 문장성분 순서에 맞게 단어를 배열하는 2단계 풀이로 이어집니다. 문법·어휘·독해·서술형을 따로 떼지 않고 한 흐름으로 연결합니다.</p>
+<p>문장 성분에 품사를 넣어 문법을 잡고, 문장성분과 수식어로 긴 문장을 읽는 구문독해로 이어 갑니다. 단어와 감으로 읽던 습관을 문장 <span class="nb">성분·품사·구문</span> 분석으로 바꾸면 해석이 정확해지고, 내신 서술형은 한글 문장을 영어와 같은 문장성분으로 분석한 뒤 영어 문장성분 순서에 맞게 단어를 배열하는 2단계 풀이로 이어집니다. <span class="nb">문법·어휘·독해·서술형을</span> 따로 떼지 않고 한 흐름으로 연결합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-e3">
@@ -904,7 +905,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q12</span><span class="faq-q-text">예비중(초6) 영어는 무엇을 준비하면 좋나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>중학교 영어는 문법 용어를 알고 있다는 전제로 수업과 시험이 진행되므로, 예비중 시기에 문장 성분·품사 같은 핵심 용어와 어원 기반 어휘, 기초 구문 분석을 미리 정리해 두는 것이 좋습니다. 사관에듀학원은 중학교 필수 영문법 개념을 학교 교과 용어에 맞춰 정리하고, 시각적 구문 분석 기호로 긴 문장을 구조적으로 읽는 연습을 함께 진행합니다.</p>
+<p>중학교 영어는 문법 용어를 알고 있다는 전제로 수업과 시험이 진행되므로, 예비중 시기에 문장 <span class="nb">성분·품사</span> 같은 핵심 용어와 어원 기반 어휘, 기초 구문 분석을 미리 정리해 두는 것이 좋습니다. 사관에듀학원은 중학교 필수 영문법 개념을 학교 교과 용어에 맞춰 정리하고, 시각적 구문 분석 기호로 긴 문장을 구조적으로 읽는 연습을 함께 진행합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-e4">
@@ -912,7 +913,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q13</span><span class="faq-q-text">학년별 영어 로드맵은 어떻게 되나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>현장에서 직접 정리한 학년별 영어교재 로드맵을 바탕으로, 현재는 초3~중3(고1)까지 개설되어 있으며, 고1 과정에서도 고2 모의고사 준비까지 이어지는 커리큘럼으로 지도합니다. 초3~초6과 예비중은 쓰기·발음기호·품사·문장성분 기초를, 중1~중3은 내신 서술형과 구문독해를, 고1(영어 운정중앙고 반)은 2단계 서술형 풀이와 모의고사 구문독해·적용 문법 분석을 진행합니다.</p>
+<p>현장에서 직접 정리한 학년별 영어교재 로드맵을 바탕으로, 현재는 초3~중3(고1)까지 개설되어 있으며, 고1 과정에서도 고2 모의고사 준비까지 이어지는 커리큘럼으로 지도합니다. 초3~초6과 예비중은 <span class="nb">쓰기·발음기호·품사·문장성분</span> 기초를, 중1~중3은 내신 서술형과 구문독해를, 고1(영어 운정중앙고 반)은 2단계 서술형 풀이와 모의고사 <span class="nb">구문독해·적용</span> 문법 분석을 진행합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-e5">
@@ -938,7 +939,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q15</span><span class="faq-q-text">수학 수업은 누가, 어떻게 가르치나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>중앙대학교를 졸업하고 수학을 20년 지도한 수학 원장이 아르바이트나 조교 없이 직접 1:1 개별 지도로 가르칩니다. 일괄 진도가 아니라 아이의 현재 수준과 취약 단원을 먼저 진단한 뒤, 개념 원리부터 유형·심화까지 아이의 속도에 맞춘 개별 진도로 지도합니다.</p>
+<p>중앙대학교를 졸업하고 수학을 20년 지도한 수학 원장이 아르바이트나 조교 없이 직접 1:1 개별 지도로 가르칩니다. 일괄 진도가 아니라 아이의 현재 수준과 취약 단원을 먼저 진단한 뒤, 개념 원리부터 <span class="nb">유형·심화까지</span> 아이의 속도에 맞춘 개별 진도로 지도합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-d2">
@@ -946,7 +947,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q16</span><span class="faq-q-text">진도를 앞서 나가는 선행이 아닌가요? 취약 단원은 어떻게 보완하나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>진도를 앞서 나가는 선행이 아니라 개념을 이해했는지 확인한 뒤 다음 단원으로 넘어갑니다. 답은 맞는데 왜 그렇게 푸는지 과정을 모르는 경우에도, 아이가 풀이 과정을 스스로 설명할 수 있을 때까지 확인합니다. 빠른 진도에 위축되지 않도록 아이 속도에 맞춰 개념·응용·심화를 차근차근 진행하며, 눈높이 진단과 오답 분석으로 취약 단원의 빈틈을 먼저 채웁니다.</p>
+<p>진도를 앞서 나가는 선행이 아니라 개념을 이해했는지 확인한 뒤 다음 단원으로 넘어갑니다. 답은 맞는데 왜 그렇게 푸는지 과정을 모르는 경우에도, 아이가 풀이 과정을 스스로 설명할 수 있을 때까지 확인합니다. 빠른 진도에 위축되지 않도록 아이 속도에 맞춰 <span class="nb">개념·응용·심화를</span> 차근차근 진행하며, 눈높이 진단과 오답 분석으로 취약 단원의 빈틈을 먼저 채웁니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-d3">
@@ -970,7 +971,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q19</span><span class="faq-q-text">수학 레벨 테스트는 답만 채점하나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>아닙니다. 모든 문항에 모눈 풀이칸을 두어 20년 경력 수학 원장이 풀이 과정까지 직접 확인합니다. 우연히 맞힌 문제와 개념을 이해하고 푼 문제를 나눠, 연산 실수·부호 혼동·식 세우기 누락 같은 오류 패턴을 정확히 짚습니다.</p>
+<p>아닙니다. 모든 문항에 모눈 풀이칸을 두어 20년 경력 수학 원장이 풀이 과정까지 직접 확인합니다. 우연히 맞힌 문제와 개념을 이해하고 푼 문제를 나눠, 연산 <span class="nb">실수·부호</span> <span class="nb">혼동·식</span> 세우기 누락 같은 오류 패턴을 정확히 짚습니다.</p>
           </div>
         </details>
         </div>
@@ -980,7 +981,7 @@
         <header class="sec-head">
           <p class="eyebrow">05 / 06</p>
           <h2 id="concerns-title"><span class="hl-butter">학부모 학습 고민 BEST</span></h2>
-          <p class="sec-lead">단어·해석·서술형, 응용·심화 문제, 자기주도 학습 습관, 학원 분위기까지 가장 많이 받는 고민 네 가지입니다.</p>
+          <p class="sec-lead"><span class="nb">단어·해석·서술형,</span> <span class="nb">응용·심화</span> 문제, 자기주도 학습 습관, 학원 분위기까지 가장 많이 받는 고민 네 가지입니다.</p>
         </header>
         <div class="faq-list">
         <details class="faq-item" id="q-c1">
@@ -988,15 +989,15 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q20</span><span class="faq-q-text">단어는 아는데 해석이 안 되고 서술형에서 자꾸 틀립니다.</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>단어를 따로 외우거나 감으로 푸는 습관이 남아 있으면 문장 구조가 눈에 들어오지 않아 해석이 흔들리고 서술형에서도 실수가 생깁니다. 문장성분과 품사를 찾고 접속사(△)·전치사구(○·괄호)로 수식 관계를 표시하는 시각적 구문 분석으로 &#x27;왜 이 자리에 이 단어가 오는지&#x27; 원리를 이해시킵니다. 구조가 보이면 해석이 정확해지고 내신 서술형 실수도 줄어듭니다.</p>
+<p>단어를 따로 외우거나 감으로 푸는 습관이 남아 있으면 문장 구조가 눈에 들어오지 않아 해석이 흔들리고 서술형에서도 실수가 생깁니다. 문장성분과 품사를 찾고 <span class="nb">접속사(△)·전치사구(○·괄호)로</span> 수식 관계를 표시하는 시각적 구문 분석으로 &#x27;왜 이 자리에 이 단어가 오는지&#x27; 원리를 이해시킵니다. 구조가 보이면 해석이 정확해지고 내신 서술형 실수도 줄어듭니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-c2">
           <summary class="faq-sum">
-            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q21</span><span class="faq-q-text">수학 문제는 풀지만 응용·심화에서 막힙니다.</span><span class="faq-toggle" aria-hidden="true"></span></h3>
+            <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q21</span><span class="faq-q-text">수학 문제는 풀지만 <span class="nb">응용·심화에서</span> 막힙니다.</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>응용 문제가 막히는 이유는 대개 이전 단원의 개념이 완전히 소화되지 않았기 때문입니다. 1:1 개별 지도로 어느 개념에서 막혔는지 진단하고, 아이가 스스로 설명할 수 있을 때까지 확인한 뒤 심화 문제로 넘어갑니다. 20년 경력 수학 원장이 개념 원리부터 유형·심화까지 직접 지도합니다.</p>
+<p>응용 문제가 막히는 이유는 대개 이전 단원의 개념이 완전히 소화되지 않았기 때문입니다. 1:1 개별 지도로 어느 개념에서 막혔는지 진단하고, 아이가 스스로 설명할 수 있을 때까지 확인한 뒤 심화 문제로 넘어갑니다. 20년 경력 수학 원장이 개념 원리부터 <span class="nb">유형·심화까지</span> 직접 지도합니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-c3">
@@ -1021,8 +1022,8 @@
       <section class="faq-section" id="tuition" aria-labelledby="tuition-title">
         <header class="sec-head">
           <p class="eyebrow">06 / 06</p>
-          <h2 id="tuition-title"><span class="hl-butter">교습비·인증·시기별 안내</span></h2>
-          <p class="sec-lead">교육청에 신고된 교습비 공개, 최우수 모범학원 인증·학원 등록 정보, 2027 겨울방학 일정과 중간 시작 안내입니다.</p>
+          <h2 id="tuition-title"><span class="hl-butter"><span class="nb">교습비·인증·시기별</span> 안내</span></h2>
+          <p class="sec-lead">교육청에 신고된 교습비 공개, 최우수 모범학원 <span class="nb">인증·학원</span> 등록 정보, 2027 겨울방학 일정과 중간 시작 안내입니다.</p>
         </header>
         <div class="faq-list">
         <details class="faq-item" id="q-t1">
@@ -1056,7 +1057,7 @@
             <h3 class="faq-q"><span class="q-badge" aria-hidden="true">Q27</span><span class="faq-q-text">기초가 부족하거나 중간에 시작해도 따라갈 수 있나요?</span><span class="faq-toggle" aria-hidden="true"></span></h3>
           </summary>
           <div class="faq-a">
-<p>네, 무료 학습진단으로 현재 수준과 취약 단원을 먼저 파악한 뒤 아이에게 맞는 반·교재·시간표를 정합니다. 진도를 앞서 나가는 선행이 아니라 빈틈부터 채우는 수학 개별 진도로 진행하므로, 학기 중간이나 2027 겨울방학부터 시작해도 괜찮습니다. 상담은 공식 홈페이지의 무료 학습진단 신청서로 예약할 수 있습니다.</p>
+<p>네, 무료 학습진단으로 현재 수준과 취약 단원을 먼저 파악한 뒤 아이에게 맞는 <span class="nb">반·교재·시간표를</span> 정합니다. 진도를 앞서 나가는 선행이 아니라 빈틈부터 채우는 수학 개별 진도로 진행하므로, 학기 중간이나 2027 겨울방학부터 시작해도 괜찮습니다. 상담은 공식 홈페이지의 무료 학습진단 신청서로 예약할 수 있습니다.</p>
           </div>
         </details>
         <details class="faq-item" id="q-t5">
@@ -1094,11 +1095,11 @@
     <div class="wrap footer-inner">
       <div class="footer-reg">
         <strong>사관에듀학원</strong>
-        <span><span class="nowrap">파주시교육지원청 학원 등록번호 제2144호</span> · <span class="nowrap">학원 지정번호 3000075037</span> · <span class="nowrap">2025 최우수 모범학원 인증</span> · <span class="nowrap">개설일 2025-07-17</span></span>
-        <span class="footer-links"><a href="./">학원 홈페이지</a> · <a href="faq.html" aria-current="page">자주 묻는 질문(FAQ)</a></span>
+        <span><span class="m-seg">파주시교육지원청 학원 등록번호 제2144호</span><span class="d-sep"> · </span><span class="m-seg">학원 지정번호 3000075037</span><span class="d-sep"> · </span><span class="m-seg">2025 최우수 모범학원 인증</span><span class="d-sep"> · </span><span class="m-seg">개설일 2025-07-17</span></span>
+        <span class="footer-links"><a class="m-seg" href="./">학원 홈페이지</a><span class="d-sep"> · </span><a class="m-seg" href="faq.html" aria-current="page">자주 묻는 질문(FAQ)</a></span>
       </div>
       <div class="footer-note">
-        <span>© 2026 사관에듀학원. 본 페이지의 FAQ·교습비·일정은 2026년 12월 27일 기준 학원 안내 자료를 바탕으로 정리했습니다.</span>
+        <span>© 2026 사관에듀학원. 본 페이지의 <span class="nb">FAQ·교습비·일정은</span> 2026년 12월 27일 기준 학원 안내 자료를 바탕으로 정리했습니다.</span>
       </div>
     </div>
   </footer>
