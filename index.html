@@ -106,7 +106,7 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    .nb { white-space: nowrap; }
+    .nb, .nowrap { white-space: nowrap; }
     h1, h2, h3, .trust-item > span, .loc-address { word-break: keep-all; text-wrap: balance; }
     a { color: inherit; }
     img, svg { display: block; max-width: 100%; }
@@ -549,7 +549,7 @@
     .site-footer { padding: 56px 0 60px; background: #2d5436; color: rgba(255, 255, 255, .84); font-size: .9rem; line-height: 1.8; }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
     .footer-reg strong { display: block; margin-bottom: 4px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; color: #fff; -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .footer-reg span { display: block; }
+    .footer-reg > span { display: block; }
     .footer-note { color: rgba(255, 255, 255, .8); }
     .footer-faq { margin-top: 6px; }
     .footer-faq a { color: #fff; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .45); }
@@ -1836,7 +1836,7 @@
     <div class="wrap footer-inner">
       <div class="footer-reg">
         <strong>사관에듀학원</strong>
-        <span>파주시교육지원청 학원 등록번호 제2144호 · 학원 지정번호 3000075037 · 2025 최우수 모범학원 인증 · 개설일 2025-07-17</span>
+        <span><span class="nowrap">파주시교육지원청 학원 등록번호 제2144호</span> · <span class="nowrap">학원 지정번호 3000075037</span> · <span class="nowrap">2025 최우수 모범학원 인증</span> · <span class="nowrap">개설일 2025-07-17</span></span>
         <span class="footer-faq"><a href="faq.html">자주 묻는 질문(FAQ)</a></span>
         <span class="footer-official">사관에듀학원 공식 홈페이지입니다.</span>
       </div>

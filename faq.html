@@ -107,7 +107,7 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    .nb { white-space: nowrap; }
+    .nb, .nowrap { white-space: nowrap; }
     h1, h2, h3, .nap-title { word-break: keep-all; text-wrap: balance; }
     a { color: inherit; }
     img, svg { display: block; max-width: 100%; }
@@ -312,7 +312,7 @@
     .site-footer { padding: 56px 0 60px; background: #2d5436; color: rgba(255, 255, 255, .84); font-size: .9rem; line-height: 1.8; }
     .footer-inner { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
     .footer-reg strong { display: block; margin-bottom: 4px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; color: #fff; -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .footer-reg span { display: block; }
+    .footer-reg > span { display: block; }
     .footer-note { color: rgba(255, 255, 255, .8); }
     .footer-links a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .4); }
 
@@ -727,7 +727,7 @@
 <tr><th scope="row">과목</th><td>영어(강의식 수업), 수학(1:1 개별 지도)</td></tr>
 <tr><th scope="row">운영·상담시간</th><td>월~금, 11:00~22:00 (토/일 휴무, 공휴일·방학 제외)</td></tr>
 <tr><th scope="row">전화</th><td><a href="tel:01097990614">010-9799-0614</a></td></tr>
-<tr><th scope="row">인증·등록</th><td>파주시교육지원청 학원 등록번호 제2144호 · 학원 지정번호 3000075037 · 최우수 모범학원 인증</td></tr>
+<tr><th scope="row">인증·등록</th><td><span class="nowrap">파주시교육지원청 학원 등록번호 제2144호</span> · <span class="nowrap">학원 지정번호 3000075037</span> · <span class="nowrap">최우수 모범학원 인증</span></td></tr>
 <tr><th scope="row">공식 홈페이지</th><td><a href="./">https://inmosang-gif.github.io/sagwan-edu/</a></td></tr>
 <tr><th scope="row">무료 1:1 학습진단</th><td><a href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 1:1 학습진단 신청서(구글 폼)</a></td></tr>
             </tbody>
@@ -1006,7 +1006,7 @@
     <div class="wrap footer-inner">
       <div class="footer-reg">
         <strong>사관에듀학원</strong>
-        <span>파주시교육지원청 학원 등록번호 제2144호 · 학원 지정번호 3000075037 · 2025 최우수 모범학원 인증 · 개설일 2025-07-17</span>
+        <span><span class="nowrap">파주시교육지원청 학원 등록번호 제2144호</span> · <span class="nowrap">학원 지정번호 3000075037</span> · <span class="nowrap">2025 최우수 모범학원 인증</span> · <span class="nowrap">개설일 2025-07-17</span></span>
         <span class="footer-links"><a href="./">학원 홈페이지</a> · <a href="faq.html" aria-current="page">자주 묻는 질문(FAQ)</a></span>
       </div>
       <div class="footer-note">
