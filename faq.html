@@ -233,9 +233,10 @@
       background: rgba(248, 246, 240, .96);
       backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(30, 58, 40, .10);
-      transition: top .28s ease;
+      transition: top .28s ease, transform .28s ease;
+      will-change: transform;
     }
-    html.header-hidden .cat-nav { top: 0; }
+    html.header-hidden .cat-nav { top: 0; transform: translateY(-100%); }
     .cat-nav-inner { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; -ms-overflow-style: none; }
     .cat-nav-inner::-webkit-scrollbar { display: none; }
     .cat-nav a {
@@ -345,7 +346,7 @@
     }
     @media (max-width: 720px) {
       :root { --header-h: 48px; }
-      html { scroll-padding-top: 208px; } /* 2027-01-02: 헤더(48+1) + 3줄(2칸×3줄) 카테고리 바(~152) + 여유 ~8 */
+      html { scroll-padding-top: 208px; } /* 2027-01-02: 헤더(48+1) + 3줄(2칸×3줄) 카테고리 바(~141) + 여유 ~18 */
       body { font-size: 14.4px; line-height: 1.76; }
       .wrap { width: calc(100% - 32px); }
       .header-inner { min-height: var(--header-h); height: var(--header-h); gap: 8px; }
@@ -369,8 +370,8 @@
       table.nap-table td { font-size: .9rem; line-height: 1.66; padding-top: 0; }
       /* 2027-01-02: 모바일 카테고리 바 — 2칸 × 3줄 그리드, 인스타 큰 글씨(1.35x)까지 버튼 밖으로 넘치지 않게 */
       .cat-nav-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; overflow-x: visible; padding: 8px 0; }
-      .cat-nav a { justify-content: center; min-width: 0; min-height: 40px; padding: 9px 6px; font-size: clamp(11.5px, 3.3vw, 13px); gap: 5px; letter-spacing: -0.02em; }
-      .cat-nav a span { font-size: .72rem; letter-spacing: 0.02em; }
+      .cat-nav a { justify-content: flex-start; min-width: 0; min-height: 36px; padding: 6px 10px; font-size: clamp(11px, 3.3vw, 13px); gap: 4px; letter-spacing: -0.02em; }
+      .cat-nav a span { font-size: .72rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
       /* 2027-01-02: 모바일에서는 구분 기호(·, /) 대신 항목을 줄로 분리 */
       .d-sep { display: none; }
       .m-seg { display: block; }
@@ -1158,16 +1159,19 @@
     (function () {
       var header = document.querySelector('.site-header');
       if (!header) return;
+      var catNav = document.querySelector('.cat-nav');
       var root = document.documentElement;
       var hidden = false;
       var lastY = window.pageYOffset || 0;
       var maxY = lastY;
       var ticking = false;
+      var anchorHold = 0;
       function heldOpen() {
         if (document.querySelector('dialog[open]')) return true;
         if (document.querySelector('[aria-expanded="true"]')) return true;
         var a = document.activeElement;
         if (a && a !== document.body && header.contains(a) && a.matches && a.matches(':focus-visible')) return true;
+        if (catNav && a && a !== document.body && catNav.contains(a) && a.matches && a.matches(':focus-visible')) return true;
         return document.body.classList.contains('modal-open') || document.body.style.overflow === 'hidden';
       }
       function setHidden(next) {
@@ -1179,6 +1183,10 @@
       function update() {
         ticking = false;
         var y = window.pageYOffset || 0;
+        if (anchorHold) {
+          if (Date.now() < anchorHold) { setHidden(false); lastY = y; maxY = y; return; }
+          anchorHold = 0;
+        }
         if (heldOpen() || y <= 8) { setHidden(false); lastY = y; maxY = y; return; }
         if (!hidden) {
           if (y > lastY + 6 && y > 56) { setHidden(true); maxY = y; }
@@ -1191,8 +1199,25 @@
       window.addEventListener('scroll', function () {
         if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
       }, { passive: true });
+      // 같은 페이지 안 이동 링크(카테고리 바 포함): 목적지까지 내려가는 동안 헤더·카테고리 바를 유지
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var a = t && t.closest ? t.closest('a[href^="#"]') : null;
+        if (!a) return;
+        anchorHold = Date.now() + 1500;
+        setHidden(false);
+      });
+      window.addEventListener('scrollend', function () {
+        if (!anchorHold) return;
+        anchorHold = 0;
+        lastY = window.pageYOffset || 0;
+        maxY = lastY;
+      });
+      ['touchstart', 'wheel', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { anchorHold = 0; }, { passive: true });
+      });
       document.addEventListener('focusin', function (e) {
-        if (header.contains(e.target)) setHidden(false);
+        if (header.contains(e.target) || (catNav && catNav.contains(e.target))) setHidden(false);
       });
       window.addEventListener('resize', function () {
         if ((window.pageYOffset || 0) <= 8) setHidden(false);
