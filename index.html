@@ -510,7 +510,7 @@
     .faq-item > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 8px; }
     .faq-q-text { flex: 1 1 auto; min-width: 0; }
     .faq-toggle {
-      flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 3px;
+      flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 0;
       border-radius: 8px; background: var(--green-soft); color: var(--green-dark);
       transition: background .2s ease, color .2s ease;
     }
@@ -522,11 +522,11 @@
     .faq-item:not([open]) > summary:hover .faq-toggle { background: #dbe7dd; }
     .faq-item[open] > summary .faq-toggle { background: var(--green); color: #fff; }
     .faq-item[open] > summary .faq-toggle::before { margin-top: 3px; transform: rotate(-135deg); }
-    .faq-q { display: flex; gap: 12px; align-items: flex-start; margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
+    .faq-q { display: flex; gap: 12px; align-items: center; margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .q-badge {
-      display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-top: 2px;
+      display: grid; place-items: center; flex: none; width: 28px; height: 28px; margin-top: 0;
       border-radius: 8px; background: var(--navy); color: #fff;
-      font-family: var(--sans); font-weight: 700; font-size: .84rem;
+      font-family: var(--sans); font-weight: 700; font-size: .84rem; line-height: 1;
     }
     .faq-a { margin: 10px 0 0 40px; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
     .faq-more { display: flex; justify-content: center; margin: 28px auto 0; }
@@ -713,17 +713,19 @@
       .hero-actions { margin-top: 24px; gap: 12px; }
       .hero-actions .btn { flex: 1 1 100%; }
       .quick { padding: 52px 0 72px; }
-      .hero-card { padding: 36px 20px 16px; border-radius: 16px; }
+      .hero-card { padding: 36px 18px 16px; border-radius: 16px; }
       .hero-card-ribbon { top: -13px; padding: 8px 16px; font-size: 1rem; }
       .hero-card-title { margin: 4px 0 10px; font-size: 1.08rem; line-height: 1.4; }
-      .facts > div { column-gap: 12px; padding: 12px 0; font-size: .9rem; line-height: 1.76; }
+      /* 2027-01-02: 의미 단위 nowrap 조각(위치 1줄 조각)이 360px·1.31~1.35배율 dd 폭에 넘치지 않게 — 글자 .9→.84rem, 라벨 간격 12→8px, 카드 좌우 여백 20→18px */
+      .facts > div { column-gap: 8px; padding: 12px 0; font-size: .84rem; line-height: 1.76; }
       .facts dt { font-size: .84rem; }
       .trust-grid { gap: 12px; margin-top: 16px; }
       .trust-item { padding: 12px 16px; gap: 8px; font-size: .9rem; line-height: 1.76; border-radius: 12px; }
       .trust-item svg { width: 17px; height: 17px; }
       .btn { padding: 12px 20px; font-size: .84rem; }
       .btn-small { padding: 8px 12px; font-size: .82rem; }
-      .header-cta { padding: 8px 12px; font-size: .82rem; }
+      /* 2027-01-02: 모바일 헤더 학습진단 신청 버튼 슬림화(시각 높이 30px, 헤더 48px 안 상하 여유) */
+      .header-cta { padding: 5px 10px; font-size: .78rem; min-height: 30px; }
       .eyebrow { margin-bottom: 12px; padding: 4px 12px 4px; font-size: .84rem; }
       h2 { font-size: clamp(22px, 6.05vw, 23.6px); line-height: 1.4; }
       .lead { margin-top: 12px; font-size: 14.4px; line-height: 1.76; }
@@ -803,7 +805,7 @@
       .faq-list { gap: 12px; }
       .faq-item { padding: 20px 16px; border-radius: 16px; }
       .faq-q { gap: 8px; font-size: 1.08rem; line-height: 1.4; }
-      .q-badge { width: 23px; height: 23px; font-size: .84rem; margin-top: 1px; border-radius: 8px; }
+      .q-badge { width: 23px; height: 23px; font-size: .84rem; margin-top: 0; border-radius: 8px; }
       .faq-toggle { width: 24px; height: 24px; margin-top: 0; }
       .faq-a { margin: 10px 0 0 0; font-size: .9rem; line-height: 1.76; }
       .faq-more { margin-top: 18px; }
@@ -862,14 +864,19 @@
     }
     @media (max-width: 480px) {
       .brand-text strong { font-size: clamp(11px, 4vw, 15.5px); }
-      .header-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+      .header-cta { padding: 5px 10px; font-size: .78rem; white-space: nowrap; }
     }
     @media (max-width: 380px) {
       .brand { gap: 8px; }
       .brand-mark { width: 28px; height: 28px; }
-      .header-cta { padding: 8px 12px; font-size: .82rem; }
+      .header-cta { padding: 5px 10px; font-size: .78rem; }
       .cta-full { display: none; }
       .cta-short { display: inline; }
+    }
+    /* 2027-01-02: 340px 이하에서는 nowrap 조각이 폭을 넘으면 단어 단위로 줄바꿈(넘침 방지) */
+    @media (max-width: 340px) {
+      .facts dd .nb { white-space: normal; }
+      .hero-lead .nb { white-space: normal; }
     }
     /* ---------- 2027-01-02: 글자 라벨 pill + 제목 한 줄 배치(진단 카드·원장 카드·로드맵) ---------- */
     /* 2027-01-02: 진단 카드 — [영어 초3~고1] pill을 윗줄로, 제목(영어/수학 레벨 테스트)을 아래줄 전 폭 1줄로. 원장 카드와 같은 수직 배치(기본 .diag-card flex column 그대로, 옆 배치 grid 덮어쓰기 제거) */
@@ -1115,7 +1122,7 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <h1 id="hero-title">실력은 탄탄하게,<br><em>아이 속도에 맞춰</em> 차근차근</h1>
-          <p class="hero-lead">20년 경력 수학 원장과 전(前) 사관학교 조교수 <span class="nb">영어 원장이</span> 파주 운정 산내마을에서 직접 가르칩니다.</p>
+          <p class="hero-lead"><span class="nb">20년 경력 수학 원장과</span> <span class="nb">전(前) 사관학교 조교수 영어 원장이</span> <span class="nb">파주 운정 산내마을에서 직접 가르칩니다.</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform" target="_blank" rel="noopener noreferrer">무료 학습진단 신청 <span class="arrow" aria-hidden="true">→</span></a>
           </div>
@@ -1130,9 +1137,9 @@
           <div class="hero-card-ribbon">한눈에 보는 사관에듀학원</div>
           <dl class="facts">
             <div><dt>대상</dt><dd>초3~중3(고1)</dd></div>
-            <div><dt>과목</dt><dd>영어(강의식 수업), 수학(1:1 개별 지도)</dd></div>
-            <div><dt>위치</dt><dd>경기도 파주시 교하로159번길 7, 트윈프라자2 503호</dd></div>
-            <div><dt>운영시간</dt><dd>월~금, 11:00~22:00 (토/일 휴무)</dd></div>
+            <div><dt>과목</dt><dd><span class="nb">영어(강의식 수업),</span> <span class="nb">수학(1:1 개별 지도)</span></dd></div>
+            <div><dt>위치</dt><dd><span class="nb">경기도 파주시 교하로159번길 7,</span> <span class="nb">트윈프라자2 503호</span></dd></div>
+            <div><dt>운영시간</dt><dd><span class="nb">월~금, 11:00~22:00</span> <span class="nb">(토/일 휴무)</span></dd></div>
           </dl>
         </aside>
         <div class="trust-grid">

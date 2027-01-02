@@ -266,7 +266,7 @@
     .faq-item > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; border-radius: 8px; }
     .faq-q-text { flex: 1 1 auto; min-width: 0; }
     .faq-toggle {
-      flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 3px;
+      flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 0;
       border-radius: 8px; background: var(--green-soft); color: var(--green-dark);
       transition: background .2s ease, color .2s ease;
     }
@@ -282,12 +282,12 @@
     .faq-tools .btn { padding: 8px 16px; font-size: .86rem; background: var(--card); }
     .faq-tools .btn:hover, .faq-tools .btn:focus-visible { background: var(--green); border-color: var(--green); color: #fff; }
     .faq-q {
-      display: flex; gap: 12px; align-items: flex-start; margin: 0;
+      display: flex; gap: 12px; align-items: center; margin: 0;
       font-family: var(--display); font-weight: 500; font-size: 1.42rem; line-height: 1.42;
       letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill;
     }
     .q-badge {
-      display: grid; place-items: center; flex: none; min-width: 34px; height: 28px; padding: 0 8px; margin-top: 3px;
+      display: grid; place-items: center; flex: none; min-width: 34px; height: 28px; padding: 0 8px; margin-top: 0;
       border-radius: 8px; background: var(--navy); color: #fff;
       font-family: var(--sans); font-weight: 700; font-size: .8rem; letter-spacing: 0.01em; line-height: 1;
     }
@@ -356,7 +356,8 @@
       .brand-text strong { font-size: 1.08rem; }
       .btn { padding: 12px 20px; font-size: .84rem; }
       .btn-small { padding: 8px 12px; font-size: .82rem; }
-      .header-cta { padding: 8px 12px; font-size: .82rem; }
+      /* 2027-01-02: 모바일 헤더 학습진단 신청 버튼 슬림화(시각 높이 30px, 헤더 48px 안 상하 여유) */
+      .header-cta { padding: 5px 10px; font-size: .78rem; min-height: 30px; }
       .page-hero { padding: 36px 0 32px; }
       .page-hero .eyebrow { margin-bottom: 12px; padding: 4px 12px 4px; font-size: .84rem; }
       .page-hero h1 { font-size: clamp(23px, 6.2vw, 25px); line-height: 1.4; }
@@ -386,7 +387,7 @@
       .faq-list { gap: 12px; }
       .faq-item { padding: 20px 16px; border-radius: 16px; }
       .faq-q { gap: 8px; font-size: 1.08rem; line-height: 1.42; }
-      .q-badge { min-width: 30px; height: 23px; padding: 0 4px; margin-top: 1px; border-radius: 8px; font-size: .72rem; }
+      .q-badge { min-width: 30px; height: 23px; padding: 0 4px; margin-top: 0; border-radius: 8px; font-size: .72rem; }
       .faq-toggle { width: 24px; height: 24px; margin-top: 0; }
       .faq-tools { margin-bottom: 16px; }
       .faq-tools .btn { padding: 8px 14px; font-size: .82rem; }
@@ -407,12 +408,12 @@
     }
     @media (max-width: 480px) {
       .brand-text strong { font-size: clamp(11px, 4vw, 15.5px); }
-      .header-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+      .header-cta { padding: 5px 10px; font-size: .78rem; white-space: nowrap; }
     }
     @media (max-width: 380px) {
       .brand { gap: 8px; }
       .brand-mark { width: 28px; height: 28px; }
-      .header-cta { padding: 8px 12px; font-size: .82rem; }
+      .header-cta { padding: 5px 10px; font-size: .78rem; }
       .cta-full { display: none; }
       .cta-short { display: inline; }
     }
