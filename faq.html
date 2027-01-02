@@ -343,7 +343,7 @@
     }
     @media (max-width: 720px) {
       :root { --header-h: 48px; }
-      html { scroll-padding-top: 108px; }
+      html { scroll-padding-top: 144px; } /* 2027-01-02: 헤더(48+1) + 2줄 카테고리 바(~85) + 여유 ~10 */
       body { font-size: 14.4px; line-height: 1.76; }
       .wrap { width: calc(100% - 32px); }
       .header-inner { min-height: var(--header-h); height: var(--header-h); gap: 8px; }
@@ -365,9 +365,10 @@
       table.nap-table tr:first-child { border-top: 0; }
       table.nap-table th { font-size: .8rem; line-height: 1.5; padding-bottom: 4px; }
       table.nap-table td { font-size: .9rem; line-height: 1.66; padding-top: 0; }
-      .cat-nav-inner { padding: 8px 0; gap: 8px; }
-      .cat-nav a { padding: 8px 12px; font-size: .8rem; gap: 4px; }
-      .cat-nav a span { font-size: .72rem; }
+      /* 2027-01-02: 모바일 카테고리 바 — 가로 스크롤 대신 3칸 × 2줄 그리드로 01~06 한눈에 */
+      .cat-nav-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow-x: visible; padding: 8px 0; }
+      .cat-nav a { justify-content: center; min-width: 0; padding: 6px 4px; font-size: clamp(11px, 3vw, 12px); gap: 3px; letter-spacing: -0.02em; }
+      .cat-nav a span { font-size: .66rem; letter-spacing: 0.02em; }
       .faq-main { padding: 36px 0 8px; }
       .faq-section + .faq-section { margin-top: 50px; }
       .sec-head { margin-bottom: 18px; }
@@ -399,6 +400,12 @@
     @media (max-width: 480px) {
       .brand-text strong { font-size: clamp(11px, 4vw, 15.5px); }
       .header-cta { padding: 8px 12px; font-size: 12px; white-space: nowrap; }
+    }
+    @media (max-width: 359px) {
+      /* 2027-01-02: 아주 좁은 폰(320~359px)에서도 3칸 2줄 버튼 글씨가 테두리 밖으로 넘치지 않게 */
+      .cat-nav-inner { column-gap: 4px; }
+      .cat-nav a { padding: 6px 2px; font-size: 10px; gap: 2px; letter-spacing: -0.03em; }
+      .cat-nav a span { font-size: .62rem; }
     }
     @media (max-width: 380px) {
       .brand { gap: 8px; }
