@@ -465,6 +465,10 @@
     .gallery-caption strong { display: block; margin-bottom: 2px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.005em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .gallery-photo img.gallery-crop-bottom { object-position: center bottom; }
     .gallery-photo img.gallery-crop-tall { object-position: center 55%; }
+    /* 2027-01-02: 한 번호에 사진 2장(01~04) / 1장(05~07) — 2장 카드는 전 폭 2열(간격 12px), 1장 카드 3장은 한 줄 3열 */
+    .gallery-item--pair { grid-column: 1 / -1; }
+    .gallery-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .gallery-trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
     .gallery-credit { margin: 26px 0 0; text-align: right; font-size: .84rem; line-height: 1.6; letter-spacing: .01em; color: var(--muted); opacity: .78; }
 
     /* ---------- Tuition ---------- */
@@ -735,6 +739,8 @@
       .feature-grid, .teacher-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
       .feature-grid, .teacher-grid { gap: 16px; margin-top: 16px; }
       .gallery-grid { gap: 28px; }
+      .gallery-pair { gap: 8px; }
+      .gallery-trio { grid-template-columns: minmax(0, 1fr); gap: 28px; }
       .feature-card, .teacher-card { padding: 24px 20px 24px; border-radius: 16px; }
       .icon-badge { width: 36px; height: 36px; border-radius: 12px; margin: 0; }
       .icon-badge svg { width: 19px; height: 19px; }
@@ -1415,115 +1421,97 @@
         </div>
 
         <div class="gallery-grid">
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/english-classroom.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어 강의실 — 화이트보드와 책상이 놓인 밝은 강의실">
+          <figure class="gallery-item gallery-item--pair">
+            <div class="gallery-pair">
+              <div class="gallery-photo">
+                <img class="gallery-crop-bottom" src="images/interior-english-front.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어 강의실 후면 — 창가 블라인드와 책장, 책상 줄이 보이는 강의실">
+              </div>
+              <div class="gallery-photo">
+                <img src="images/interior-english-back.jpg" width="1100" height="1467" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어 강의실 전면 — 화이트보드와 천장 프로젝터, 책상 줄이 놓인 강의실">
+              </div>
             </div>
             <figcaption class="gallery-caption">
               <span class="num">01</span>
-              <span><strong><span class="hl-butter">영어 강의실</span></strong>화이트보드와 넓은 책상이 있는 대형 강의실, 영어 수업이 진행되는 공간입니다.</span>
+              <span><strong><span class="hl-butter">영어 강의실</span></strong>왼쪽은 창가 블라인드와 책장이 보이는 후면, 오른쪽은 화이트보드와 천장 프로젝터가 있는 전면입니다. 책상이 줄지어 놓여 강의식 영어 수업이 이곳에서 진행됩니다.</span>
             </figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img class="gallery-crop-bottom" src="images/interior-english-front.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 영어교실 전면 — 천장 프로젝터와 책상이 놓인 강의실">
+          <figure class="gallery-item gallery-item--pair">
+            <div class="gallery-pair">
+              <div class="gallery-photo">
+                <img class="gallery-crop-bottom" src="images/interior-math-room.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 수학 강의실 전체 전경 — 프린터와 창가 자리, 개인 책상 칸막이와 중앙 테이블, 사각 라인 조명">
+              </div>
+              <div class="gallery-photo">
+                <img src="images/math-classroom-1to1.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 수학 강의실 중앙 테이블 — 양옆 칸막이 개인 책상과 가운데 테이블, 의자">
+              </div>
             </div>
             <figcaption class="gallery-caption">
               <span class="num">02</span>
-              <span><strong><span class="hl-butter">영어교실 전면 (강의식)</span></strong>천장 프로젝터와 책상 줄, 책장이 보이는 영어교실 전면입니다. 강의식 영어 수업이 이곳에서 진행됩니다.</span>
+              <span><strong><span class="hl-butter">수학 강의실</span></strong>왼쪽은 프린터와 창가 자리, 개인 책상 칸막이와 천장 사각 조명까지 방 전체를 넓게 담은 사진, 오른쪽은 중앙 테이블을 정면에서 담은 사진입니다. 20년 경력 수학 원장이 직접 지도하는 개별 수업 공간입니다.</span>
             </figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/math-classroom-1to1.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 수학 강의실 — 칸막이 개인 책상과 중앙 테이블">
+          <figure class="gallery-item gallery-item--pair">
+            <div class="gallery-pair">
+              <div class="gallery-photo">
+                <img src="images/study-room.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 카페형 자습실 유리문 — 블랙 프레임 유리벽 너머로 개인 좌석 칸막이와 천장 라인 조명이 보이는 자습실">
+              </div>
+              <div class="gallery-photo">
+                <img src="images/gallery-study-interior.jpg" width="744" height="418" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 카페형 자습실 내부 — 칸막이 위 플라워 인테리어와 개인 좌석">
+              </div>
             </div>
             <figcaption class="gallery-caption">
               <span class="num">03</span>
-              <span><strong><span class="hl-butter">수학 강의실</span></strong>칸막이 개인 책상과 중앙 테이블이 있는 개별 수업 공간, 20년 경력 수학 원장이 직접 지도합니다.</span>
+              <span><strong><span class="hl-butter">카페형 자습실</span></strong>왼쪽은 유리문 밖에서 본 자습실, 오른쪽은 플라워 인테리어로 꾸민 내부 좌석입니다. 유리문으로 분리된 조용한 공간, 개인 좌석마다 칸막이를 갖춰 복습과 질문을 그날 안에 마무리합니다.</span>
             </figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img class="gallery-crop-bottom" src="images/interior-math-room.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 수학교실 — 개인 책상 칸막이와 중앙 테이블, 사각 라인 조명">
+          <figure class="gallery-item gallery-item--pair">
+            <div class="gallery-pair">
+              <div class="gallery-photo">
+                <img class="gallery-crop-bottom" src="images/interior-lobby-study.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 로비 — 블랙 프레임 유리벽으로 분리된 카페형 자습실과 천장 라인 조명">
+              </div>
+              <div class="gallery-photo">
+                <img src="images/lobby.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 로비 상담 공간 — 사관EDU학원 사인과 원목 상담 테이블">
+              </div>
             </div>
             <figcaption class="gallery-caption">
               <span class="num">04</span>
-              <span><strong><span class="hl-butter">수학교실 (1:1 수업)</span></strong>개인 책상 칸막이와 중앙 테이블, 프린터와 창가 자리까지 갖춘 수학교실입니다. 1:1 수업이 이곳에서 진행됩니다.</span>
+              <span><strong><span class="hl-butter">로비</span></strong>왼쪽은 블랙 프레임 유리벽 너머로 카페형 자습실이 보이는 로비 전경, 오른쪽은 사관EDU학원 사인이 걸린 원목 상담 테이블 공간입니다. 무료 학습진단 상담이 이곳에서 시작됩니다.</span>
             </figcaption>
           </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/study-room.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 카페형 자습실 — 유리문으로 분리된 개인 좌석">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">05</span>
-              <span><strong><span class="hl-butter">카페형 자습실</span></strong>유리문으로 분리된 조용한 자습 공간, 복습과 질문을 그날 안에 마무리합니다.</span>
-            </figcaption>
-          </figure>
+          <div class="gallery-trio">
+            <figure class="gallery-item">
+              <div class="gallery-photo">
+                <img src="images/gallery-entrance.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 입구 — 유리 가벽과 유리문으로 분리된 학원 전경">
+              </div>
+              <figcaption class="gallery-caption">
+                <span class="num">05</span>
+                <span><strong><span class="hl-butter">학원 입구</span></strong>유리 가벽과 유리문으로 분리된 학원 입구, 복도에서도 안이 환히 들여다보이는 밝은 구조입니다.</span>
+              </figcaption>
+            </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img class="gallery-crop-bottom" src="images/interior-lobby-study.jpg" width="1100" height="825" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 로비 · 카페형 자습실 — 블랙 프레임 유리벽과 천장 라인 조명">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">06</span>
-              <span><strong><span class="hl-butter">로비 · 카페형 자습실</span></strong>블랙 프레임 유리벽으로 로비와 나뉜 카페형 자습실, 천장 라인 조명이 이어지는 로비 전경입니다.</span>
-            </figcaption>
-          </figure>
+            <figure class="gallery-item">
+              <div class="gallery-photo">
+                <img src="images/gallery-christmas-garland.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 입구의 크리스마스 가랜드 — 유리문 위로 드리운 솔가지 장식과 조명">
+              </div>
+              <figcaption class="gallery-caption">
+                <span class="num">06</span>
+                <span><strong><span class="hl-butter">크리스마스 가랜드</span></strong>유리문 위로 드리운 크리스마스 가랜드와 은은한 조명, 겨울 분위기를 더한 학원 입구입니다.</span>
+              </figcaption>
+            </figure>
 
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/gallery-study-interior.jpg" width="744" height="418" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 카페형 자습실 내부 — 플라워 인테리어와 개인 좌석 칸막이">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">07</span>
-              <span><strong><span class="hl-butter">카페형 자습실 내부</span></strong>플라워 인테리어로 새단장한 카페형 좌석, 개인 좌석마다 칸막이와 조명을 갖춰 집중하기 좋습니다.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/lobby.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 로비 — 사관EDU학원 사인과 원목 상담 테이블">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">08</span>
-              <span><strong><span class="hl-butter">로비 · 상담 공간</span></strong>원목 상담 테이블이 있는 로비, 무료 학습진단 상담이 이곳에서 시작됩니다.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/gallery-entrance.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 입구 — 유리 가벽과 유리문으로 분리된 학원 전경">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">09</span>
-              <span><strong><span class="hl-butter">학원 입구</span></strong>유리 가벽과 유리문으로 분리된 학원 입구, 복도에서도 안이 환히 들여다보이는 밝은 구조입니다.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/gallery-christmas-garland.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 입구의 크리스마스 가랜드 — 유리문 위로 드리운 솔가지 장식과 조명">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">10</span>
-              <span><strong><span class="hl-butter">크리스마스 가랜드</span></strong>유리문 위로 드리운 크리스마스 가랜드와 은은한 조명, 겨울 분위기를 더한 학원 입구입니다.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="gallery-item">
-            <div class="gallery-photo">
-              <img src="images/gallery-snack-table.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 코인 스낵바 — 공부하다 지칠 때 챙겨 먹는 간식 선반">
-            </div>
-            <figcaption class="gallery-caption">
-              <span class="num">11</span>
-              <span><strong><span class="hl-butter">코인 스낵바</span></strong>공부하다 지칠 때 간식을 챙길 수 있는 코인 스낵바, 달콤한 간식이 아이들의 집중에 작은 기쁨을 더합니다.</span>
-            </figcaption>
-          </figure>
+            <figure class="gallery-item">
+              <div class="gallery-photo">
+                <img src="images/gallery-snack-table.jpg" width="360" height="203" loading="lazy" decoding="async" alt="파주 운정 산내마을 사관에듀학원 코인 스낵바 — 공부하다 지칠 때 챙겨 먹는 간식 선반">
+              </div>
+              <figcaption class="gallery-caption">
+                <span class="num">07</span>
+                <span><strong><span class="hl-butter">코인 스낵바</span></strong>공부하다 지칠 때 간식을 챙길 수 있는 코인 스낵바, 달콤한 간식이 아이들의 집중에 작은 기쁨을 더합니다.</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
