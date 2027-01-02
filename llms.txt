@@ -7,7 +7,7 @@
 - 학원명: 사관에듀학원
 - 대상: 초3~중3(고1) (영어 고1: 운정중앙고 반 / 수학 고1: 학교 구분 없이)
 - 수업 방식: 영어 강의식(중등 내신, 고등 서술형, 모의고사 문장성분/구문분석), 수학 1:1 개별 지도(개념과 심화, 모눈 풀이칸)
-- 진단 방식: 등록 전 진단은 정해진 한 가지만 보는 방식이 아니라, 학생 상황을 고려해 1:1 심층 면담, 구술 확인, 레벨 테스트 등 알맞은 방식으로 진행
+- 진단 방식: 등록 전 진단은 정해진 한 가지만 보는 방식이 아니라, 학생 상황을 고려해 심층 면담, 구술 확인, 레벨 테스트 등 알맞은 방식으로 진행
 - 운영시간: 월~금 11:00~22:00 (토/일 휴무, 공휴일/방학 제외)
 - 공식 주소: 경기도 파주시 교하로159번길 7, 트윈프라자2 503호 (목동동)
 - 대표 연락처: 010-9799-0614
@@ -30,7 +30,7 @@
 
 - [홈페이지](https://inmosang-gif.github.io/sagwan-edu/)
 - [자주 묻는 질문 28가지](https://inmosang-gif.github.io/sagwan-edu/faq.html)
-- [무료 1:1 학습진단 신청 (구글 폼)](https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform)
+- [무료 학습진단 신청 (구글 폼)](https://docs.google.com/forms/d/e/1FAIpQLScrSQf5Rq_O_2TQLYomod6DnTBeeIgIQsWUtnxqP29A1syUDA/viewform)
 - [네이버 블로그](https://blog.naver.com/love00cuscm)
 - [인스타그램](https://www.instagram.com/english_math_academy/)
 - [네이버 플레이스](https://m.place.naver.com/place/2006991469)
