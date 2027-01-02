@@ -286,28 +286,34 @@
     .process-head strong { font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
     .process-head > span { font-size: 1.03rem; line-height: 1.76; color: var(--muted); }
     .process-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .process-step { background: var(--mist); border-radius: 12px; padding: 24px 20px 28px; }
+    /* 2027-01-02: 번호 배지와 제목을 한 줄([배지] 제목)로 나란히 — 본문은 그 아래 전체 폭 */
+    .process-step {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: start;
+      background: var(--mist); border-radius: 12px; padding: 24px 20px 28px;
+    }
     .step-num {
-      display: inline-grid; place-items: center; min-width: 38px; height: 30px; padding: 0 8px;
+      display: inline-grid; place-items: center; flex: none; min-width: 36px; height: 30px; padding: 0 8px;
       border-radius: 8px; background: var(--navy); color: #fff;
       font-family: var(--sans); font-weight: 700; font-size: .84rem; line-height: 1;
     }
-    .process-step h3 { margin: 12px 0 8px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .process-step p { margin: 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
+    .process-step h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.3rem; line-height: 1.4; letter-spacing: -0.005em; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
+    .process-step p { grid-column: 1 / -1; margin: 12px 0 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
 
     /* ---------- Feature cards ---------- */
     .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; }
+    /* 2027-01-02: 아이콘 배지와 제목을 한 줄([아이콘] 제목)로 나란히 — 본문은 그 아래 전체 폭 */
     .feature-card {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: start;
       background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius);
       padding: 32px 28px 32px; box-shadow: var(--shadow);
     }
     .icon-badge {
-      display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 15px;
+      display: grid; place-items: center; flex: none; width: 42px; height: 42px; margin: 0;
       border-radius: 12px; background: var(--green-soft); color: var(--green);
     }
     .icon-badge svg { width: 22px; height: 22px; }
-    .feature-card h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
-    .feature-card p { margin: 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
+    .feature-card h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.4; color: var(--heading); -webkit-text-stroke: .3px currentColor; paint-order: stroke fill; }
+    .feature-card p { grid-column: 1 / -1; margin: 12px 0 0; font-size: 1.03rem; line-height: 1.76; color: var(--body); }
 
     .quote-band {
       position: relative; overflow: hidden; margin: 56px auto 0; padding: 40px 44px;
@@ -647,11 +653,20 @@
     body:has(.diag-lightbox[open]) { overflow: hidden; }
 
     /* ---------- Responsive ---------- */
+    /* 2027-01-02: 4열 번호 카드가 좁아져 제목이 꺾이는 폭(1160px 이하)에서는 2열로 — 배지·제목 한 줄 유지 */
+    @media (max-width: 1160px) {
+      .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 980px) {
       .hero { padding: 84px 0 88px; }
       .nav { display: none; }
       .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* 2027-01-02: 2열 아이콘 카드에서도 제목이 한 줄에 들어가게 크기 조정 */
+      .feature-card { padding: 28px 20px; }
+      .icon-badge { width: 38px; height: 38px; }
+      .icon-badge svg { width: 20px; height: 20px; }
+      .feature-card h3 { font-size: 1.25rem; }
       .diag-flow-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .class-closeup { grid-template-columns: minmax(0, 1fr); gap: 20px; }
       .principle-list { grid-template-columns: minmax(0, 1fr); }
@@ -701,17 +716,17 @@
       .process-head > span { font-size: .9rem; line-height: 1.76; }
       .process-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .process-step { padding: 16px 16px 20px; }
-      .step-num { min-width: 32px; height: 25px; font-size: .84rem; }
-      .process-step h3 { margin: 10px 0 6px; font-size: 1.08rem; line-height: 1.4; }
-      .process-step p { font-size: .9rem; line-height: 1.76; }
+      .step-num { min-width: 32px; height: 26px; font-size: .84rem; }
+      .process-step h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+      .process-step p { margin-top: 10px; font-size: .9rem; line-height: 1.76; }
       .feature-grid, .teacher-grid, .gallery-grid { grid-template-columns: minmax(0, 1fr); }
       .feature-grid, .teacher-grid { gap: 16px; margin-top: 16px; }
       .gallery-grid { gap: 28px; }
       .feature-card, .teacher-card { padding: 24px 20px 24px; border-radius: 16px; }
-      .icon-badge { width: 36px; height: 36px; border-radius: 12px; margin-bottom: 12px; }
+      .icon-badge { width: 36px; height: 36px; border-radius: 12px; margin: 0; }
       .icon-badge svg { width: 19px; height: 19px; }
-      .feature-card h3 { font-size: 1.08rem; line-height: 1.4; margin-bottom: 8px; }
-      .feature-card p { font-size: .9rem; line-height: 1.76; }
+      .feature-card h3 { margin: 0; font-size: 1.08rem; line-height: 1.4; }
+      .feature-card p { margin-top: 10px; font-size: .9rem; line-height: 1.76; }
       .quote-band { margin-top: 32px; padding: 28px 20px; border-radius: 16px; }
       .quote-band::before { margin-bottom: 13px; }
       .quote { font-size: 1.08rem; line-height: 1.76; }
